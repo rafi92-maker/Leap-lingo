@@ -2132,9 +2132,6 @@ function answerFinalTest(button) {
   finalTestState.answered = true;
   if (isCorrect) {
     finalTestState.score += 1;
-    progress.xp += 2;
-    progress.coins += 1;
-    persistProgress();
   }
   for (const option of levelDetailContent.querySelectorAll("[data-final-answer]")) {
     option.disabled = true;
@@ -2147,7 +2144,7 @@ function answerFinalTest(button) {
   setFeedback(
     feedback,
     isCorrect
-      ? `Fantastic! ${answer.word} means ${answer.arabic}. +2 XP and +1 coin!`
+      ? `Fantastic! ${answer.word} means ${answer.arabic}.`
       : `Keep going! The answer is ${answer.word} (${answer.arabic}).`,
     isCorrect,
   );
@@ -2289,10 +2286,6 @@ function answerQuizQuestion(button) {
   quizState.answered = true;
   if (isCorrect) {
     quizState.score += 1;
-    progress.xp += 2;
-    progress.coins += 1;
-    persistProgress();
-    updateLessonGameHud(activeCourse);
   }
 
   for (const option of lessonContent.querySelectorAll('[data-action="quiz-answer"]')) {
@@ -2317,7 +2310,7 @@ function answerQuizQuestion(button) {
   setFeedback(
     feedback,
     isCorrect
-      ? `Brilliant! ${answer.word} means ${answer.arabic}. +2 XP and +1 coin! Keep it up!`
+      ? `Brilliant! ${answer.word} means ${answer.arabic}. Keep it up!`
       : `Good try! The answer is ${answer.word} (${answer.arabic}). You’re learning with every round.`,
     isCorrect,
   );
@@ -2475,6 +2468,9 @@ const focusToggle = document.querySelector("#focus-toggle");
 const focusReset = document.querySelector("#focus-reset");
 const focusStatus = document.querySelector("#focus-status");
 const focusDurationInputs = [...document.querySelectorAll('input[name="focus-duration"]')];
+const focusRemaining = document.querySelector("#focus-remaining");
+const focusProgress = document.querySelector("#focus-progress");
+const focusProgressFill = document.querySelector("#focus-progress-fill");
 
 if (!focusCountdown || !focusToggle || !focusReset || !focusStatus || focusDurationInputs.length !== 3) {
   throw new Error("The LeapLingo focus timer controls are missing.");
@@ -2482,6 +2478,7 @@ if (!focusCountdown || !focusToggle || !focusReset || !focusStatus || focusDurat
 
 const allowedFocusDurations = [15, 25, 45];
 const focusTimeStorageKey = "leaplingo-daily-focus-v1";
+const focusSessionStorageKey = "leaplingo-focus-session-v1";
 let selectedFocusDuration = 25;
 let sessionDurationSeconds = selectedFocusDuration * 60;
 let secondsRemaining = sessionDurationSeconds;
@@ -2495,6 +2492,8 @@ let focusStatusMessage = focusStatus.textContent;
 let focusStorageMessage = "";
 let focusTimeStorageAvailable = true;
 let focusTimeByDate = {};
+let timerStatus = "ready";
+let completionAnnounced = false;
 
 function focusDateKey(date = new Date()) {
   const year = date.getFullYear();
@@ -2555,19 +2554,103 @@ function persistFocusTime() {
   }
 }
 
+function persistFocusSession() {
+  try {
+    window.localStorage.setItem(focusSessionStorageKey, JSON.stringify({
+      durationMinutes: selectedFocusDuration,
+      remainingSeconds: secondsRemaining,
+      status: timerStatus,
+      endTime: timerStatus === "running" ? endTime : 0,
+      completed: timerStatus === "completed",
+    }));
+  } catch (error) {
+    console.error("Unable to save the active focus session:", error);
+  }
+}
+
+function restoreFocusSession() {
+  try {
+    const saved = window.localStorage.getItem(focusSessionStorageKey);
+    if (!saved) return;
+    const session = JSON.parse(saved);
+    if (!allowedFocusDurations.includes(session.durationMinutes)
+      || !Number.isSafeInteger(session.remainingSeconds)
+      || session.remainingSeconds < 0) return;
+
+    selectedFocusDuration = session.durationMinutes;
+    sessionDurationSeconds = selectedFocusDuration * 60;
+    secondsRemaining = session.remainingSeconds;
+    endTime = Number.isSafeInteger(session.endTime) ? session.endTime : 0;
+
+    focusDurationInputs.forEach((input) => {
+      input.checked = Number(input.value) === selectedFocusDuration;
+    });
+
+    if (session.status === "running" && endTime > 0) {
+      secondsRemaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+      if (secondsRemaining === 0) {
+        timerStatus = "completed";
+        completionAnnounced = true;
+      } else {
+        timerStatus = "running";
+        sessionLocked = true;
+      }
+    } else if (session.status === "paused") {
+      timerStatus = "paused";
+      sessionLocked = true;
+    } else if (session.status === "completed" || session.completed) {
+      timerStatus = "completed";
+      secondsRemaining = 0;
+      completionAnnounced = true;
+    } else {
+      timerStatus = "ready";
+    }
+  } catch (error) {
+    console.error("Unable to restore the active focus session:", error);
+  }
+}
+
 loadFocusTime();
+restoreFocusSession();
 updateFocusStatus();
 
 function updateFocusDurationControls() {
   focusDurationInputs.forEach((input) => {
     input.disabled = sessionLocked;
   });
+
+  if (focusToggle) {
+    if (timerStatus === "running") {
+      focusToggle.textContent = "Pause Focus";
+    } else if (timerStatus === "paused") {
+      focusToggle.textContent = "Resume Focus";
+    } else {
+      focusToggle.textContent = "Start Focus";
+    }
+  }
 }
 
 function renderCountdown() {
   const minutes = Math.floor(secondsRemaining / 60);
   const seconds = secondsRemaining % 60;
   focusCountdown.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+  const elapsedSeconds = Math.max(0, sessionDurationSeconds - secondsRemaining);
+  const elapsedMinutes = Math.floor(elapsedSeconds / 60);
+  const progressPercentage = sessionDurationSeconds
+    ? Math.min(100, Math.round((elapsedSeconds / sessionDurationSeconds) * 100))
+    : 0;
+
+  if (focusRemaining) {
+    focusRemaining.textContent = `${minutes} ${minutes === 1 ? "minute" : "minutes"} remaining`;
+  }
+  if (focusProgress) {
+    focusProgress.setAttribute("aria-valuemax", String(selectedFocusDuration));
+    focusProgress.setAttribute("aria-valuenow", String(elapsedMinutes));
+  }
+  if (focusProgressFill) {
+    focusProgressFill.style.width = `${progressPercentage}%`;
+  }
 }
 
 focusDurationInputs.forEach((input) => {
@@ -2581,55 +2664,98 @@ focusDurationInputs.forEach((input) => {
     secondsRemaining = sessionDurationSeconds;
     endTime = 0;
     renderCountdown();
+    timerStatus = "ready";
+    sessionLocked = false;
+    completionAnnounced = false;
     focusToggle.textContent = "Start Focus";
     updateFocusStatus(`Ready for a ${selectedFocusDuration}-minute session.`);
+    persistFocusSession();
+    updateFocusDurationControls();
   });
 });
 
-function stopTimer() {
-  if (timerInterval !== null) persistFocusTime();
-  secondsRemaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
-  window.clearInterval(timerInterval);
-  timerInterval = null;
+function pauseTimer() {
+  if (timerInterval !== null) {
+    persistFocusTime();
+    secondsRemaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+    window.clearInterval(timerInterval);
+    timerInterval = null;
+  }
   focusSegmentStartedAt = 0;
-  if (secondsRemaining === 0) sessionLocked = false;
-  updateFocusDurationControls();
+  timerStatus = secondsRemaining === 0 ? "completed" : "paused";
+  sessionLocked = secondsRemaining > 0;
+  completionAnnounced = timerStatus === "completed";
   renderCountdown();
-  focusToggle.textContent = secondsRemaining ? "Resume Focus" : "Start Focus";
-  updateFocusStatus(secondsRemaining
-    ? "Focus session paused."
-    : "Focus session complete. Great work!");
+  updateFocusDurationControls();
+
+  if (timerStatus === "completed") {
+    updateFocusStatus("Focus session complete. Great work!");
+  } else {
+    updateFocusStatus("Focus session paused.");
+  }
+  persistFocusSession();
+}
+
+function completeTimerOnce() {
+  if (timerInterval !== null) {
+    window.clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  persistFocusTime();
+  secondsRemaining = 0;
+  endTime = 0;
+  focusSegmentStartedAt = 0;
+  timerStatus = "completed";
+  sessionLocked = false;
+  renderCountdown();
+  updateFocusDurationControls();
+
+  if (!completionAnnounced) {
+    completionAnnounced = true;
+    updateFocusStatus("Focus session complete. Great work!");
+  }
+  persistFocusSession();
 }
 
 function startTimer() {
+  if (timerInterval !== null) {
+    pauseTimer();
+    return;
+  }
+
   if (secondsRemaining === 0) {
     secondsRemaining = sessionDurationSeconds;
   }
 
   sessionLocked = true;
-  updateFocusDurationControls();
-  endTime = Date.now() + secondsRemaining * 1000;
+  timerStatus = "running";
+  completionAnnounced = false;
+  if (!(endTime > Date.now())) {
+    endTime = Date.now() + secondsRemaining * 1000;
+  }
   focusSegmentStartedAt = Date.now();
   focusSegmentStartRemaining = secondsRemaining;
   focusSegmentSecondsRecorded = 0;
-  focusToggle.textContent = "Pause Focus";
   updateFocusStatus(`${selectedFocusDuration}-minute focus session in progress.`);
+  updateFocusDurationControls();
+  persistFocusSession();
+
   timerInterval = window.setInterval(() => {
     secondsRemaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
     renderCountdown();
     persistFocusTime();
 
     if (secondsRemaining === 0) {
-      stopTimer();
+      completeTimerOnce();
     }
   }, 250);
 }
 
 focusToggle.addEventListener("click", () => {
-  if (timerInterval === null) {
-    startTimer();
+  if (timerInterval !== null || timerStatus === "running") {
+    pauseTimer();
   } else {
-    stopTimer();
+    startTimer();
   }
 });
 
@@ -2641,12 +2767,23 @@ focusReset.addEventListener("click", () => {
   }
   focusSegmentStartedAt = 0;
   sessionLocked = false;
-  updateFocusDurationControls();
+  timerStatus = "ready";
+  completionAnnounced = false;
   secondsRemaining = sessionDurationSeconds;
+  endTime = 0;
   renderCountdown();
-  focusToggle.textContent = "Start Focus";
+  updateFocusDurationControls();
   updateFocusStatus(`Timer reset. Press Start Focus to begin a ${selectedFocusDuration}-minute session.`);
+  persistFocusSession();
 });
 
 renderCountdown();
 updateFocusDurationControls();
+if (timerStatus === "running") {
+  updateFocusStatus(`${selectedFocusDuration}-minute focus session in progress.`);
+  startTimer();
+} else if (timerStatus === "paused") {
+  updateFocusStatus("Focus session paused.");
+} else if (timerStatus === "completed") {
+  updateFocusStatus("Focus session complete. Great work!");
+}

@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="header">
       <nav class="nav" aria-label="Main navigation">
         <div class="nav-inner">
@@ -52,7 +53,7 @@
       </nav>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero" id="home">
         <div class="hero-content">
           <span class="eyebrow">Learn English with confidence</span>
@@ -67,7 +68,7 @@
           </div>
           <div class="stats mt-4" aria-label="LeapLingo statistics">
             <div class="stat">
-              <span class="stat-number">22</span>
+              <span class="stat-number">39</span>
               <span class="stat-label">Story-driven quests</span>
             </div>
           </div>
@@ -80,19 +81,6 @@
             width="1254"
             height="1254"
           >
-          <aside class="hero-focus-preview" aria-label="Today's Focus Timer progress">
-            <div class="hero-focus-heading">
-              <span class="growth-icon growth-icon-goal" aria-hidden="true">◎</span>
-              <div>
-                <strong>Focus Timer</strong>
-                <p data-home-goal-summary>0 / 25 minutes</p>
-              </div>
-            </div>
-            <div class="home-goal-progress" role="progressbar" aria-label="Today's focus goal" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" data-home-goal-progress>
-              <span data-home-goal-fill></span>
-            </div>
-            <a class="hero-focus-link" href="#focus">Open Focus Timer <span aria-hidden="true">→</span></a>
-          </aside>
         </div>
       </section>
 
@@ -468,7 +456,10 @@
             <div class="feature-card focus-timer-card text-center" aria-label="Focus session timer">
               <span class="tag premium">One session at a time</span>
               <div class="stat-number" id="focus-countdown" role="timer" aria-live="off">25:00</div>
-              <p>minutes remaining</p>
+              <p id="focus-remaining">25 minutes remaining</p>
+              <div class="focus-progress" role="progressbar" aria-label="Focus session progress" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" id="focus-progress">
+                <span id="focus-progress-fill"></span>
+              </div>
             </div>
           </div>
         </div>
@@ -524,7 +515,8 @@
             <a class="brand" href="#home">
               Leap<span>Lingo</span>
             </a>
-            <p class="mt-2">Friendly English learning and focus for every beginner.</p>
+            <p class="mt-2">Learn a Little. Leap a Lot.</p>
+            <p>Friendly English learning and focus for every beginner.<br>Founded by Rafi Ay.</p>
           </div>
 
           <div>

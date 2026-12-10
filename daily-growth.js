@@ -36,9 +36,6 @@
     tasks: homeDashboard.querySelector("[data-home-tasks]"),
     taskProgress: homeDashboard.querySelector("[data-home-task-progress]"),
     taskFill: homeDashboard.querySelector("[data-home-task-fill]"),
-    goalProgress: document.querySelector("[data-home-goal-progress]"),
-    goalFill: document.querySelector("[data-home-goal-fill]"),
-    goalSummary: document.querySelector("[data-home-goal-summary]"),
   };
   if (!lessonCountOutput || !habitCountOutput || !studyTimeOutput) {
     throw new Error("The Daily Progress summary controls are incomplete.");
@@ -350,19 +347,6 @@
     return `${minutes} min`;
   }
 
-  const dailyLearningGoalSeconds = 25 * 60;
-
-  function updateHomeDailyGoal(seconds) {
-    if (!homeDashboardControls) return;
-    const minutes = Math.floor(seconds / 60);
-    const completedMinutes = Math.min(minutes, dailyLearningGoalSeconds / 60);
-    const percentage = Math.round((completedMinutes / (dailyLearningGoalSeconds / 60)) * 100);
-    homeDashboardControls.goalFill.style.width = `${percentage}%`;
-    homeDashboardControls.goalProgress.setAttribute("aria-valuenow", String(completedMinutes));
-    homeDashboardControls.goalSummary.textContent = minutes >= dailyLearningGoalSeconds / 60
-      ? `${minutes} min today · daily goal reached`
-      : `${minutes} / ${dailyLearningGoalSeconds / 60} minutes`;
-  }
 
   function updateRewardGoal(id, value, max, countText, unlocked, description, statusText) {
     const controls = rewardGoalControls[id];
@@ -452,7 +436,6 @@
         "aria-label",
         `Continue Learning. ${homeDashboardControls.lastLessonTitle.textContent}`,
       );
-      updateHomeDailyGoal(studySeconds);
     }
     setStatus();
   }
@@ -539,6 +522,20 @@
     if (state.rewardedActions.includes(actionId)) return;
     state.rewardedActions.push(actionId);
     state.rewardPoints += amount;
+  }
+
+  function revokePoints(actionId, amount) {
+    if (!state.rewardedActions.includes(actionId)) return;
+    state.rewardedActions = state.rewardedActions.filter((id) => id !== actionId);
+    state.rewardPoints = Math.max(0, state.rewardPoints - amount);
+  }
+
+  function revokeRewardPrefix(prefix, amount) {
+    const matchingActions = state.rewardedActions.filter((id) => id.startsWith(prefix));
+    matchingActions.forEach((id) => {
+      state.rewardedActions = state.rewardedActions.filter((actionId) => actionId !== id);
+      state.rewardPoints = Math.max(0, state.rewardPoints - amount);
+    });
   }
 
   function updateWeeklyGoals() {
@@ -812,6 +809,7 @@
         awardPoints(`habit:${today}:${id}`, 5);
       } else {
         checked.delete(id);
+        revokePoints(`habit:${today}:${id}`, 5);
       }
       state.habitChecks[today] = [...checked];
     } else if (checkbox.matches("[data-growth-task-check]")) {
@@ -820,6 +818,8 @@
       task.completed = checkbox.checked;
       if (checkbox.checked) {
         awardPoints(`task:${task.id}`, 10);
+      } else {
+        revokePoints(`task:${task.id}`, 10);
       }
     } else {
       return;
@@ -840,6 +840,7 @@
         awardPoints(`habit:${today}:${id}`, 5);
       } else {
         checked.delete(id);
+        revokePoints(`habit:${today}:${id}`, 5);
       }
       state.habitChecks[today] = [...checked];
     } else if (checkbox.matches("[data-home-task-check]")) {
@@ -848,6 +849,8 @@
       task.completed = checkbox.checked;
       if (checkbox.checked) {
         awardPoints(`task:${task.id}`, 10);
+      } else {
+        revokePoints(`task:${task.id}`, 10);
       }
     } else {
       return;
@@ -876,13 +879,20 @@
       }
     } else if (action === "remove-habit") {
       state.habits = state.habits.filter((item) => item.id !== id);
-      Object.values(state.habitChecks).forEach((checked) => {
+      Object.entries(state.habitChecks).forEach(([date, checked]) => {
         const index = checked.indexOf(id);
-        if (index >= 0) checked.splice(index, 1);
+        if (index >= 0) {
+          checked.splice(index, 1);
+          revokePoints(`habit:${date}:${id}`, 5);
+        }
       });
     } else if (action === "remove-task") {
       state.tasks = state.tasks.filter((item) => item.id !== id);
+      revokePoints(`task:${id}`, 10);
     } else if (action === "remove-goal") {
+      revokeRewardPrefix(`goal-progress:${id}:`, 5);
+      revokeRewardPrefix(`goal-completed:${id}:`, 20);
+      state.completedGoals = state.completedGoals.filter((goal) => !goal.id.startsWith(`${id}:`));
       state.weeklyGoals = state.weeklyGoals.filter((item) => item.id !== id);
     } else {
       return;
@@ -908,7 +918,6 @@
   window.addEventListener("leaplingo:study-time", (event) => {
     if (!Number.isSafeInteger(event.detail?.seconds) || event.detail.seconds < 0) return;
     studyTimeOutput.textContent = formatStudyTime(event.detail.seconds);
-    updateHomeDailyGoal(event.detail.seconds);
     setStatus();
   });
   window.addEventListener("storage", (event) => {
