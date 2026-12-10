@@ -1,0 +1,20 @@
+{
+  "name": "LeapLingo",
+  "short_name": "LeapLingo",
+  "description": "Friendly English learning and focused study sessions.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fffdf8",
+  "theme_color": "#5b2c91",
+  "icons": [
+    {
+      "src": "images/leaplingo_mascot.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

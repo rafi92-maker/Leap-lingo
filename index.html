@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LeapLingo helps beginners learn English confidently with friendly lessons and focused study sessions.">
+    <meta name="theme-color" content="#5b2c91">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>LeapLingo - Learn English, One Leap at a Time</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="images/leaplingo_mascot.png">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="header">
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav-inner">
+          <a class="brand" href="#home" aria-label="LeapLingo home">
+            <img src="images/leaplingo_mascot.png" alt="" width="48" height="48">
+            Leap<span>Lingo</span>
+          </a>
+
+          <button class="menu-toggle" type="button" id="menu-toggle" aria-controls="main-menu" aria-expanded="false" aria-label="Open navigation menu">
+            <span aria-hidden="true">☰</span>
+          </button>
+
+          <ul class="nav-links" id="main-menu">
+            <li><a class="active" href="#home">Home</a></li>
+            <li><a href="#levels">Learning Levels</a></li>
+            <li class="nav-library">
+              <details>
+                <summary>Study Library <span lang="ar" dir="rtl">المكتبة</span></summary>
+                <div class="nav-library-menu">
+                  <a href="#vocabulary">Vocabulary <span lang="ar" dir="rtl">الكلمات</span></a>
+                  <a href="#verbs">Verbs <span lang="ar" dir="rtl">الأفعال</span></a>
+                  <a href="#grammar">Grammar <span lang="ar" dir="rtl">القواعد</span></a>
+                </div>
+              </details>
+            </li>
+            <li><a href="#focus">Focus Timer</a></li>
+            <li><a href="#rewards">Rewards</a></li>
+            <li>
+              <button class="settings-button" id="settings-open" type="button" aria-haspopup="dialog">
+                <span aria-hidden="true">⚙</span>
+                Settings
+              </button>
+            </li>
+            <li><a class="btn btn-primary btn-sm" href="#levels">Start Learning</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <span class="eyebrow">Learn English with confidence</span>
+          <h1>Make every word <span class="highlight">a leap forward.</span></h1>
+          <p class="hero-description">
+            Friendly lessons, focused practice, and a little daily progress will
+            help you speak English with confidence.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#levels">Explore Lessons</a>
+            <a class="btn btn-secondary btn-lg" href="#focus">Try Focus Timer</a>
+          </div>
+          <div class="stats mt-4" aria-label="LeapLingo statistics">
+            <div class="stat">
+              <span class="stat-number">22</span>
+              <span class="stat-label">Story-driven quests</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="LeapLingo green frog mascot">
+          <img
+            src="images/leaplingo_mascot.png"
+            alt="Happy green frog mascot holding an English book"
+            width="1254"
+            height="1254"
+          >
+          <aside class="hero-focus-preview" aria-label="Today's Focus Timer progress">
+            <div class="hero-focus-heading">
+              <span class="growth-icon growth-icon-goal" aria-hidden="true">◎</span>
+              <div>
+                <strong>Focus Timer</strong>
+                <p data-home-goal-summary>0 / 25 minutes</p>
+              </div>
+            </div>
+            <div class="home-goal-progress" role="progressbar" aria-label="Today's focus goal" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" data-home-goal-progress>
+              <span data-home-goal-fill></span>
+            </div>
+            <a class="hero-focus-link" href="#focus">Open Focus Timer <span aria-hidden="true">→</span></a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="courses-section" id="levels">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Choose your level</span>
+            <h2>Learning levels for every <span class="purple">leap</span></h2>
+            <p>Start where you are and grow step by step. Every level includes simple lessons and useful practice.</p>
+          </div>
+
+          <div id="level-picker-view">
+            <div class="courses level-cards">
+              <article class="course-card level-card" data-level-card="a1">
+                <span class="badge success" data-level-state></span>
+                <div class="card-icon">A1</div>
+                <h3>Beginner</h3>
+                <p>Start with greetings, everyday words, time, and ordering food.</p>
+                <div class="progress" data-course-progress="a1" role="progressbar" aria-label="A1 topic progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill"></div></div>
+                <div class="card-footer"><span class="tag premium" data-level-count></span><button class="btn btn-secondary btn-sm" type="button" data-open-level="a1">Start A1</button></div>
+              </article>
+              <article class="course-card level-card" data-level-card="a2">
+                <span class="badge" data-level-state></span>
+                <div class="card-icon">A2</div>
+                <h3>Elementary</h3>
+                <p>Talk about familiar topics and make yourself understood day to day.</p>
+                <div class="progress" data-course-progress="a2" role="progressbar" aria-label="A2 topic progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill"></div></div>
+                <div class="card-footer"><span class="tag premium" data-level-count></span><button class="btn btn-secondary btn-sm" type="button" data-open-level="a2">Locked</button></div>
+              </article>
+              <article class="course-card level-card" data-level-card="b1">
+                <span class="badge" data-level-state></span>
+                <div class="card-icon">B1</div>
+                <h3>Intermediate</h3>
+                <p>Build longer conversations, share opinions, and tell your stories.</p>
+                <div class="progress" data-course-progress="b1" role="progressbar" aria-label="B1 topic progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill"></div></div>
+                <div class="card-footer"><span class="tag premium" data-level-count></span><button class="btn btn-secondary btn-sm" type="button" data-open-level="b1">Locked</button></div>
+              </article>
+              <article class="course-card level-card" data-level-card="b2">
+                <span class="badge" data-level-state></span>
+                <div class="card-icon">B2</div>
+                <h3>Upper Intermediate</h3>
+                <p>Discuss a wide range of topics and express your ideas with confidence.</p>
+                <div class="progress" data-course-progress="b2" role="progressbar" aria-label="B2 topic progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill"></div></div>
+                <div class="card-footer"><span class="tag premium" data-level-count></span><button class="btn btn-secondary btn-sm" type="button" data-open-level="b2">Locked</button></div>
+              </article>
+              <article class="course-card level-card" data-level-card="c1">
+                <span class="badge" data-level-state></span>
+                <div class="card-icon">C1</div>
+                <h3>Advanced</h3>
+                <p>Communicate fluently in academic, professional, and nuanced discussions.</p>
+                <div class="progress" data-course-progress="c1" role="progressbar" aria-label="C1 topic progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill"></div></div>
+                <div class="card-footer"><span class="tag premium" data-level-count></span><button class="btn btn-secondary btn-sm" type="button" data-open-level="c1">Locked</button></div>
+              </article>
+              <article class="course-card level-card" data-level-card="c2">
+                <span class="badge" data-level-state></span>
+                <div class="card-icon">C2</div>
+                <h3>Proficiency</h3>
+                <p>Refine near-native fluency, interpret subtle meaning, and express ideas precisely.</p>
+                <div class="progress" data-course-progress="c2" role="progressbar" aria-label="C2 topic progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill"></div></div>
+                <div class="card-footer"><span class="tag premium" data-level-count></span><button class="btn btn-secondary btn-sm" type="button" data-open-level="c2">Locked</button></div>
+              </article>
+            </div>
+          </div>
+          <div id="level-detail-view" hidden>
+            <button class="btn btn-secondary btn-sm level-back" type="button" id="level-back">← All levels</button>
+            <div id="level-detail-content"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="library-section vocabulary-section" id="vocabulary" hidden>
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Build your word power · ابنِ حصيلتك اللغوية</span>
+            <h2>Vocabulary <span class="purple" lang="ar" dir="rtl">الكلمات</span></h2>
+            <p>Explore useful words by CEFR level and topic. Search in English or Arabic, then mark words you have learned.</p>
+          </div>
+          <p class="library-audio-status" data-audio-status role="status" aria-live="polite"></p>
+          <div class="library-toolbar vocabulary-toolbar">
+            <label class="library-filter-label">
+              Search · ابحث
+              <input type="search" data-vocab-search placeholder="Search a word or meaning" aria-label="Search vocabulary in English or Arabic">
+            </label>
+            <label class="library-filter-label">
+              Level · المستوى
+              <select data-vocab-level aria-label="Filter vocabulary by level">
+                <option value="all">All levels · كل المستويات</option>
+                <option value="A1">A1 · Beginner</option>
+                <option value="A2">A2 · Elementary</option>
+                <option value="B1">B1 · Intermediate</option>
+                <option value="B2">B2 · Upper Intermediate</option>
+                <option value="C1">C1 · Advanced</option>
+                <option value="C2">C2 · Proficiency</option>
+              </select>
+            </label>
+            <label class="library-filter-label">
+              Topic · الموضوع
+              <select data-vocab-topic aria-label="Filter vocabulary by topic">
+                <option value="all">All topics · كل الموضوعات</option>
+              </select>
+            </label>
+          </div>
+          <div class="library-results-heading">
+            <p class="library-count" data-vocab-count aria-live="polite"></p>
+            <p class="library-status" data-vocab-status role="status" aria-live="polite"></p>
+          </div>
+          <div class="library-grid vocabulary-grid" data-vocab-grid></div>
+        </div>
+      </section>
+
+      <section class="library-section verbs-section" id="verbs" hidden>
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Make every verb count · أتقن الأفعال</span>
+            <h2>Verbs <span class="green" lang="ar" dir="rtl">الأفعال</span></h2>
+            <p>Learn the three main verb forms, their meanings, pronunciation, and how they work in real sentences.</p>
+          </div>
+          <p class="library-audio-status" data-audio-status role="status" aria-live="polite"></p>
+          <div class="library-toolbar verbs-toolbar">
+            <label class="library-filter-label">
+              Search · ابحث
+              <input type="search" data-verbs-search placeholder="Search verbs or meanings" aria-label="Search verbs in English or Arabic">
+            </label>
+            <label class="library-filter-label">
+              Level · المستوى
+              <select data-verbs-level aria-label="Filter verbs by level">
+                <option value="all">All levels · كل المستويات</option>
+                <option value="A1">A1 · Beginner</option>
+                <option value="A2">A2 · Elementary</option>
+                <option value="B1">B1 · Intermediate</option>
+                <option value="B2">B2 · Upper Intermediate</option>
+                <option value="C1">C1 · Advanced</option>
+                <option value="C2">C2 · Proficiency</option>
+              </select>
+            </label>
+          </div>
+          <div class="library-results-heading">
+            <p class="library-count" data-verbs-count aria-live="polite"></p>
+          </div>
+          <div class="library-grid verbs-grid" data-verbs-grid></div>
+
+          <section class="verb-quiz-panel" aria-labelledby="verb-quiz-title">
+            <div class="verb-quiz-intro">
+              <span class="growth-icon growth-icon-planner" aria-hidden="true">?</span>
+              <div>
+                <h3 id="verb-quiz-title">Verb form challenge <span lang="ar" dir="rtl">تحدّي تصريف الأفعال</span></h3>
+                <p>Answer five quick questions using the selected level.</p>
+              </div>
+              <button class="btn btn-primary" type="button" data-verb-quiz-start>Start a 5-question quiz</button>
+            </div>
+            <p class="library-status" data-verb-quiz-status role="status" aria-live="polite">Choose a level, then start when you are ready.</p>
+            <div class="verb-quiz-area" data-verb-quiz-area hidden></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="library-section grammar-section" id="grammar" hidden>
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Understand how English works · افهم قواعد الإنجليزية</span>
+            <h2>Grammar <span class="gold" lang="ar" dir="rtl">القواعد</span></h2>
+            <p>Clear explanations in English and Arabic, practical examples, hints, and self-checking exercises from A1 to C2.</p>
+          </div>
+          <p class="library-audio-status" data-audio-status role="status" aria-live="polite"></p>
+          <div class="library-toolbar grammar-toolbar">
+            <label class="library-filter-label">
+              Level · المستوى
+              <select data-grammar-level aria-label="Filter grammar lessons by level">
+                <option value="all">All levels · كل المستويات</option>
+                <option value="A1">A1 · Beginner</option>
+                <option value="A2">A2 · Elementary</option>
+                <option value="B1">B1 · Intermediate</option>
+                <option value="B2">B2 · Upper Intermediate</option>
+                <option value="C1">C1 · Advanced</option>
+                <option value="C2">C2 · Proficiency</option>
+              </select>
+            </label>
+            <p class="library-count" data-grammar-count aria-live="polite"></p>
+          </div>
+          <div class="grammar-list" data-grammar-list></div>
+        </div>
+      </section>
+
+      <section class="welcome" id="welcome">
+        <div class="container">
+          <div class="home-dashboard">
+            <header class="home-dashboard-welcome">
+              <img src="images/leaplingo_mascot.png" alt="LeapLingo frog mascot" width="116" height="116">
+              <div class="home-dashboard-intro">
+                <span class="eyebrow">Welcome to LeapLingo</span>
+                <h2>One small leap at a time!</h2>
+                <p>Your learning journey, daily habits, and next lesson are all in one place.</p>
+              </div>
+              <a class="btn btn-primary home-continue-button" href="#levels" data-continue-learning>
+                <span>Continue Learning</span>
+                <strong data-last-lesson-title>Start your first lesson</strong>
+              </a>
+            </header>
+
+            <section class="home-progress-summary" aria-label="Your learning progress">
+              <article class="home-progress-stat">
+                <span>Lessons completed</span>
+                <strong data-home-lessons-completed>0 / 0</strong>
+              </article>
+              <article class="home-progress-stat">
+                <span>Vocabulary learned</span>
+                <strong data-home-learned-vocabulary>0</strong>
+              </article>
+              <article class="home-progress-stat">
+                <span>Total XP</span>
+                <strong data-home-xp>0</strong>
+              </article>
+              <article class="home-progress-stat">
+                <span>Daily streak</span>
+                <strong data-home-streak>0 days</strong>
+              </article>
+            </section>
+
+            <div class="home-dashboard-widgets">
+              <article class="home-dashboard-card">
+                <header class="home-dashboard-card-heading">
+                  <span class="growth-icon growth-icon-habit" aria-hidden="true">✓</span>
+                  <div>
+                    <h3>Daily Habits</h3>
+                    <p data-home-habit-summary>Loading your habits…</p>
+                  </div>
+                </header>
+                <ul class="home-dashboard-list" data-home-habits aria-label="Daily habits checklist"></ul>
+                <a class="home-dashboard-link" href="#daily-growth">Manage habits <span aria-hidden="true">→</span></a>
+              </article>
+
+              <article class="home-dashboard-card">
+                <header class="home-dashboard-card-heading">
+                  <span class="growth-icon growth-icon-planner" aria-hidden="true">▦</span>
+                  <div>
+                    <h3>Study Planner</h3>
+                    <p data-home-task-summary>Your planned study tasks</p>
+                  </div>
+                </header>
+                <ul class="home-dashboard-list" data-home-tasks aria-label="Today's study tasks"></ul>
+                <div class="home-task-progress" role="progressbar" aria-label="Study task progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" data-home-task-progress>
+                  <span data-home-task-fill></span>
+                </div>
+                <a class="home-dashboard-link" href="#daily-growth">Open study planner <span aria-hidden="true">→</span></a>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="daily-growth-section" id="daily-growth">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Small steps, real progress</span>
+            <h2>My Daily <span class="purple">Growth</span></h2>
+            <p>Build a steady English routine, plan your practice, and celebrate every goal you reach.</p>
+          </div>
+          <p class="growth-status" data-growth-status role="status" aria-live="polite">Your growth progress saves automatically on this device.</p>
+
+          <div class="daily-progress-snapshot" aria-label="Today's learning progress">
+            <article class="daily-progress-stat">
+              <span>Lessons completed</span>
+              <strong data-daily-lessons-completed>0 / 0</strong>
+            </article>
+            <article class="daily-progress-stat">
+              <span>Habits completed today</span>
+              <strong data-daily-habits-completed>0 / 0</strong>
+            </article>
+            <article class="daily-progress-stat">
+              <span>Study time today</span>
+              <strong data-daily-study-time>0 min</strong>
+            </article>
+          </div>
+
+          <div class="growth-grid">
+            <article class="feature-card growth-card">
+              <header class="growth-card-header">
+                <span class="growth-icon growth-icon-habit" aria-hidden="true">✓</span>
+                <div>
+                  <h3>Daily Habits</h3>
+                  <p>Check off the small things that build your English every day.</p>
+                </div>
+              </header>
+              <p class="growth-summary" data-growth-habit-summary></p>
+              <form class="growth-form" data-growth-form="habit">
+                <input type="text" name="habit" maxlength="60" aria-label="New daily habit" placeholder="Add a daily habit" required>
+                <button class="btn btn-primary btn-sm" type="submit">Add habit</button>
+              </form>
+              <ul class="growth-list" data-growth-habits aria-label="Daily habits"></ul>
+            </article>
+
+            <article class="feature-card growth-card">
+              <header class="growth-card-header">
+                <span class="growth-icon growth-icon-planner" aria-hidden="true">▦</span>
+                <div>
+                  <h3>Study Planner</h3>
+                  <p>Make a simple plan and check off each study task you finish.</p>
+                </div>
+              </header>
+              <p class="growth-summary" data-growth-task-summary></p>
+              <form class="growth-form" data-growth-form="task">
+                <input type="text" name="task" maxlength="80" aria-label="New study task" placeholder="Add a study task" required>
+                <button class="btn btn-primary btn-sm" type="submit">Add task</button>
+              </form>
+              <ul class="growth-list" data-growth-tasks aria-label="Study planner tasks"></ul>
+            </article>
+
+            <article class="feature-card growth-card">
+              <header class="growth-card-header">
+                <span class="growth-icon growth-icon-goal" aria-hidden="true">◎</span>
+                <div>
+                  <h3>Weekly Goals</h3>
+                  <p>Choose a goal for this week and log your progress as you go.</p>
+                </div>
+              </header>
+              <p class="growth-summary" data-growth-week-label></p>
+              <form class="growth-form growth-goal-form" data-growth-form="goal">
+                <input type="text" name="goal" maxlength="70" aria-label="Weekly goal" placeholder="e.g. Study English" required>
+                <input type="number" name="target" min="1" max="100" value="3" aria-label="Weekly goal target" required>
+                <button class="btn btn-primary btn-sm" type="submit">Set goal</button>
+              </form>
+              <ul class="growth-list" data-growth-goals aria-label="Weekly goals"></ul>
+            </article>
+
+            <article class="feature-card growth-card">
+              <header class="growth-card-header">
+                <span class="growth-icon growth-icon-achievement" aria-hidden="true">★</span>
+                <div>
+                  <h3>Achievements</h3>
+                  <p>Your completed goals, learning streaks, and earned rewards.</p>
+                </div>
+              </header>
+              <div class="growth-stats" aria-label="Your growth achievements">
+                <div class="growth-stat"><strong data-growth-current-streak>0</strong><span>Current streak</span></div>
+                <div class="growth-stat"><strong data-growth-best-streak>0</strong><span>Best streak</span></div>
+                <div class="growth-stat"><strong data-growth-completed-goals>0</strong><span>Goals completed</span></div>
+                <div class="growth-stat"><strong data-growth-points>0</strong><span>Reward points</span></div>
+              </div>
+              <div class="growth-badges" data-growth-badges aria-label="Milestone badges"></div>
+              <h4 class="growth-subheading">Recently completed goals</h4>
+              <ul class="growth-list growth-completed-goals" data-growth-completed-list></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="focus" id="focus">
+        <div class="container">
+          <div class="two-columns">
+            <div>
+              <span class="eyebrow">Focus timer</span>
+              <h2>One focused session can create <span class="green">big progress.</span></h2>
+              <p>
+                Choose a session length, put distractions aside, and
+                give one English lesson your full attention.
+              </p>
+
+              <fieldset class="focus-duration-picker" id="focus-duration-picker">
+                <legend>Choose a session length</legend>
+                <label><input type="radio" name="focus-duration" value="15"> <span>15 min</span></label>
+                <label><input type="radio" name="focus-duration" value="25" checked> <span>25 min</span></label>
+                <label><input type="radio" name="focus-duration" value="45"> <span>45 min</span></label>
+              </fieldset>
+
+              <div class="hero-actions">
+                <button class="btn btn-primary" type="button" id="focus-toggle">Start Focus</button>
+                <button class="btn btn-secondary" type="button" id="focus-reset">Reset</button>
+              </div>
+              <p id="focus-status" class="focus-status" aria-live="polite">Press Start Focus to begin a 25-minute session.</p>
+            </div>
+
+            <div class="feature-card focus-timer-card text-center" aria-label="Focus session timer">
+              <span class="tag premium">One session at a time</span>
+              <div class="stat-number" id="focus-countdown" role="timer" aria-live="off">25:00</div>
+              <p>minutes remaining</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rewards" id="rewards">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Rewards</span>
+            <h2>Celebrate every <span class="highlight">win</span></h2>
+            <p>Consistent practice earns badges, points, and a study streak worth celebrating.</p>
+          </div>
+
+          <div class="grid">
+            <article class="feature-card text-center reward-goal-card" data-reward-goal="xp">
+              <div class="icon gold-icon" aria-hidden="true">★</div>
+              <h3>Earn 250 points</h3>
+              <p data-reward-description>Earn XP by completing lessons and practice.</p>
+              <div class="reward-goal-progress" role="progressbar" aria-label="XP achievement progress" aria-valuemin="0" aria-valuemax="250" aria-valuenow="0" data-reward-progress="xp"><span data-reward-fill="xp"></span></div>
+              <p class="reward-goal-count" data-reward-count="xp">0 / 250 XP</p>
+              <span class="badge" data-reward-status="xp" role="status">In progress</span>
+              <a class="btn btn-secondary btn-sm reward-goal-link" href="#levels">Go to lessons →</a>
+            </article>
+
+            <article class="feature-card text-center reward-goal-card" data-reward-goal="streak">
+              <div class="icon" aria-hidden="true">🔥</div>
+              <h3>Keep a 7-day streak</h3>
+              <p data-reward-description>Complete a learning activity on consecutive days.</p>
+              <div class="reward-goal-progress" role="progressbar" aria-label="Seven-day study streak progress" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" data-reward-progress="streak"><span data-reward-fill="streak"></span></div>
+              <p class="reward-goal-count" data-reward-count="streak">0 / 7 study days</p>
+              <span class="badge" data-reward-status="streak" role="status">In progress</span>
+              <a class="btn btn-secondary btn-sm reward-goal-link" href="#levels">Go to lessons →</a>
+            </article>
+
+            <article class="feature-card text-center reward-goal-card" data-reward-goal="level">
+              <div class="icon green-icon" aria-hidden="true">✓</div>
+              <h3>Finish a level</h3>
+              <p data-reward-description>Complete every lesson in your current level.</p>
+              <div class="reward-goal-progress" role="progressbar" aria-label="Current level lesson progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" data-reward-progress="level"><span data-reward-fill="level"></span></div>
+              <p class="reward-goal-count" data-reward-count="level">0 / 0 lessons</p>
+              <span class="badge" data-reward-status="level" role="status">In progress</span>
+              <a class="btn btn-secondary btn-sm reward-goal-link" href="#levels">Continue learning →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-about">
+            <a class="brand" href="#home">
+              Leap<span>Lingo</span>
+            </a>
+            <p class="mt-2">Friendly English learning and focus for every beginner.</p>
+          </div>
+
+          <div>
+            <h3>Learn</h3>
+            <ul>
+              <li><a href="#levels">Learning Levels</a></li>
+              <li><a href="#welcome">About LeapLingo</a></li>
+              <li><a href="#focus">Focus Timer</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Progress</h3>
+            <ul>
+              <li><a href="#rewards">Rewards</a></li>
+              <li><a href="#rewards">Daily streak</a></li>
+              <li><a href="#daily-growth">My Daily Growth</a></li>
+              <li><a href="#daily-growth">Achievements</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Follow</h3>
+            <div class="social-links" aria-label="Social media">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">i</a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 LeapLingo. Learn boldly.</span>
+          <a href="#home">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+    <section class="lesson-dialog" id="lesson-dialog" aria-label="LeapLingo learning workspace" hidden>
+      <div class="lesson-dialog-content">
+        <div class="lesson-dialog-toolbar">
+          <button class="lesson-back" id="lesson-back" type="button" hidden>← Back to topics</button>
+          <button class="lesson-dialog-close" id="lesson-dialog-close" type="button" aria-label="Close lessons">×</button>
+        </div>
+        <div id="course-list-view">
+          <div class="lesson-dialog-header">
+            <div>
+              <span class="eyebrow" id="lesson-dialog-level"></span>
+              <h2 id="lesson-dialog-title"></h2>
+            </div>
+          </div>
+          <p id="lesson-dialog-summary"></p>
+          <p class="learning-progress-summary" id="learning-progress-summary"></p>
+          <p class="storage-notice" id="storage-notice" role="status" aria-live="polite"></p>
+          <ol class="lesson-list" id="lesson-list"></ol>
+        </div>
+        <div id="lesson-player" hidden>
+          <div id="lesson-content"></div>
+        </div>
+      </div>
+    </section>
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <div class="settings-dialog-content">
+        <div class="settings-dialog-toolbar">
+          <div>
+            <span class="eyebrow">Personalize your lessons</span>
+            <h2 id="settings-title">Settings</h2>
+          </div>
+          <button class="lesson-dialog-close" id="settings-close" type="button" aria-label="Close settings">×</button>
+        </div>
+        <p>Choose your English voice and speaking speed. These settings are used throughout every lesson.</p>
+
+        <fieldset class="speech-settings-group">
+          <legend>Voice</legend>
+          <div class="speech-settings-grid">
+            <div class="speech-choice-row">
+              <button class="speech-choice" type="button" data-action="select-speech-voice" data-voice-type="female" aria-pressed="true">Female Voice</button>
+              <button class="speech-preview" type="button" data-action="preview-speech-voice" data-voice-type="female">Preview</button>
+              <small data-voice-description="female">Loading English voices…</small>
+            </div>
+            <div class="speech-choice-row">
+              <button class="speech-choice" type="button" data-action="select-speech-voice" data-voice-type="male" aria-pressed="false">Male Voice</button>
+              <button class="speech-preview" type="button" data-action="preview-speech-voice" data-voice-type="male">Preview</button>
+              <small data-voice-description="male">Loading English voices…</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="speech-settings-group">
+          <legend>Speaking speed</legend>
+          <div class="speech-speed-options">
+            <button class="speech-choice" type="button" data-action="select-speech-speed" data-speed="0.7" aria-pressed="false">Slow <small>0.7×</small></button>
+            <button class="speech-choice" type="button" data-action="select-speech-speed" data-speed="1" aria-pressed="true">Normal <small>1.0×</small></button>
+            <button class="speech-choice" type="button" data-action="select-speech-speed" data-speed="1.2" aria-pressed="false">Fast <small>1.2×</small></button>
+          </div>
+        </fieldset>
+        <p class="lesson-feedback speech-status" id="speech-settings-status" role="status" aria-live="polite">Voice and speed apply to all lesson audio.</p>
+      </div>
+    </dialog>
+    <script src="lesson-data.js"></script>
+    <script src="library-data.js"></script>
+    <script src="script.js"></script>
+    <script src="daily-growth.js"></script>
+    <script src="learning-libraries.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>
