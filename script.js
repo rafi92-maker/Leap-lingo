@@ -230,6 +230,7 @@
   }
   $("#backPath").onclick=()=>{show("home");renderPath();};
   document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>show(button.dataset.screen)));
+  document.querySelectorAll("[data-open-screen]").forEach(button=>button.addEventListener("click",()=>show(button.dataset.openScreen)));
   const voiceGender=$("#globalVoiceGender"),voiceSpeed=$("#globalVoiceSpeed");
   function syncAudioSettings(){const p=audioPrefs();if(voiceGender)voiceGender.value=p.gender||"female";if(voiceSpeed)voiceSpeed.value=p.speed||"0.85";}
   function saveAudioSettings(){try{localStorage.setItem("leaplingo-audio-settings",JSON.stringify({gender:voiceGender?.value||"female",speed:voiceSpeed?.value||"0.85"}));}catch{}}

@@ -8,7 +8,8 @@
   <title>LeapLingo — Learn English</title>
   <link rel="icon" href="images/leaplingo_mascot.png">
   <link rel="apple-touch-icon" href="images/leaplingo_mascot.png">
-  <link rel="stylesheet" href="style.css">\n  <link rel="stylesheet" href="account-sync.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="account-sync.css">
   <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
@@ -17,6 +18,12 @@
       <img src="images/leaplingo_mascot.png" alt="">
       <span>Leap<span class="gold">Lingo</span></span>
     </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button class="nav-item selected" data-screen="home">⌂ <span>Home</span></button>
+      <button class="nav-item" data-screen="studio">▦ <span>Studio</span></button>
+      <button class="nav-item" data-screen="profile">◉ <span>Profile</span></button>
+      <button class="nav-item" data-screen="settings">⚙ <span>Settings</span></button>
+    </nav>
     <div class="stats" aria-label="Your progress">
       <span title="Day streak">🔥 <b id="streak">0</b> <small>day streak</small></span>
       <span title="Points">⭐ <b id="xp">0</b> <small>points</small></span>
@@ -27,13 +34,13 @@
     <section id="home" class="screen active">
       <section class="home-hero">
         <div class="hero-copy">
-          <p class="eyebrow">YOUR ENGLISH JOURNEY STARTS HERE</p>
+          <p class="eyebrow">LEARN A LITTLE. LEAP A LOT.</p>
           <h1>Welcome to<br><span class="gold">LeapLingo!</span></h1>
-          <p class="hero-sub">Your friendly place to learn English — from your first words to confident conversations.</p>
+          <p class="hero-sub">Learn English anytime, anywhere — from your first words to confident conversations.</p>
           <div class="hero-benefits" aria-label="Learning benefits">
-            <span>📘 Short lessons</span><span>🎯 Fun practice</span><span>🌱 Real progress</span>
+            <span>📘 Interactive lessons</span><span>🎮 Fun quizzes</span><span>📈 Track progress</span><span>🏆 Build confidence</span>
           </div>
-          <button class="primary hero-cta" id="continueBtn">Start learning <span>→</span></button>
+          <button class="primary hero-cta" id="continueBtn">▶ Start Learning <span>→</span></button>
         </div>
         <div class="hero-art"><div class="hero-glow"></div><img class="hero-frog" src="images/leaplingo_mascot.png" alt="LeapLingo student frog mascot"><span class="hero-spark spark-one">✦</span><span class="hero-spark spark-two">✦</span></div>
       </section>
@@ -52,6 +59,7 @@
         <div id="lessonPath" class="path"></div>
       </section>
       <div class="home-motivation"><span class="motivation-trophy">🏆</span><p><strong>Learn. Practice. Improve.</strong><br><span>Every small step takes you forward!</span></p><span class="motivation-frog">🐸</span></div>
+      <footer class="home-footer"><strong>Created by Rafi</strong><span>Follow LeapLingo</span><a href="https://www.instagram.com/leaplingo.app/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/share/1Rt61Qxi9V/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a></footer>
     </section>
     <section id="lesson" class="screen">
       <div class="lesson-top">
@@ -76,6 +84,7 @@
       <h1>Learning Studio <span class="gold">✨</span></h1>
       <p class="sub">Explore grammar, vocabulary, verbs, listening and review in one place.</p>
       <div class="studio-grid">
+        <button class="studio-tile word-garden-tile" data-open-screen="words"><span>🌱</span><strong>Word Garden</strong><small>Your personal vocabulary notebook</small></button>
         <button class="studio-tile" data-tool="placement"><span>🎯</span><strong>Level Check</strong><small>Find your starting level</small></button>
         <button class="studio-tile" data-tool="grammar"><span>📘</span><strong>Grammar</strong><small>Learn rules with examples</small></button>
         <button class="studio-tile" data-tool="vocabulary"><span>📚</span><strong>Vocabulary Library</strong><small>Words by level with translation and audio</small></button>
@@ -146,16 +155,18 @@
 
   <nav class="bottom-nav" aria-label="Main navigation">
     <button class="nav-item selected" data-screen="home"><span>🏠</span>Home</button>
-    <button class="nav-item" data-screen="words"><span>🌱</span>Word Garden</button>
     <button class="nav-item" data-screen="studio"><span>✨</span>Studio</button>
     <button class="nav-item" data-screen="profile"><span>👤</span>Profile</button>
     <button class="nav-item" data-screen="settings"><span>⚙️</span>Settings</button>
   </nav>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n  <script src="supabase-config.js"></script>\n  <script src="lesson-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="lesson-data.js"></script>
   <script src="library-data.js"></script>
   <script src="script.js"></script>
   <script src="studio.js"></script>
-  <script src="pwa.js"></script>\n  <script src="account-sync.js"></script>
+  <script src="pwa.js"></script>
+  <script src="account-sync.js"></script>
 </body>
 </html>

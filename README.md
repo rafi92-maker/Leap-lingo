@@ -99,3 +99,18 @@ It is **not active until a project is configured**:
 Learner progress is stored in the `learner_progress` table. Row Level Security restricts each account to its own row. Until setup is complete, the app continues saving progress locally on the current browser/device. Cloud sync requires an internet connection.
 
 This is an initial account/sync integration scaffold. It does not yet provide password reset UI, social login, server-side AI features, or conflict-resolution history. Test with non-critical sample progress before using it for real learner records.
+
+
+## Signature Home and Navigation refresh
+- Reworked the landing experience around the purple-and-gold LeapLingo brand and official frog mascot.
+- Desktop navigation now uses four primary destinations: Home, Studio, Profile, and Settings.
+- Mobile navigation uses the same four destinations in a compact bottom bar.
+- Word Garden remains available as a Studio shortcut, so the primary navigation stays simple.
+- Creator and social links are also visible in the Home footer; the About information remains in Profile.
+- Rebuilt the service worker cache list and version to remove malformed duplicate entries from the previous build.
+
+## Current integration status
+- The Supabase account and sync code is a starter integration only. It requires a real Supabase project URL and public anon key in `supabase-config.js`, plus applying `supabase/schema.sql` and configuring the desired email-confirmation settings.
+- No cloud project credentials are included in this ZIP. Cloud account creation and cross-device synchronization therefore remain inactive until setup is completed.
+- The AI tutor, AI writing correction, and reliable pronunciation scoring are not implemented as connected AI services in this build.
+- Validation performed for this build: JavaScript syntax checks with Node.js and ZIP integrity check. A real browser/device test and live Supabase authentication/sync test have not been performed.
