@@ -1,32 +1,34 @@
-# LeapLingo — simplified learning experience
+# LeapLingo — guided English learning
 
-LeapLingo has been reorganized around a simple, connected learning path.
+LeapLingo is a beginner-friendly English learning project with a clear, step-by-step study path.
+
+## Learning plan
+- **A1 · Beginner:** everyday English and simple communication (4 lessons).
+- **A2 · Elementary:** familiar conversations and daily situations (5 lessons).
+- **B1 · Intermediate:** experiences, opinions, travel, work and study (6 lessons).
+- **B2 · Upper-intermediate:** discussions, presentations and natural communication (7 lessons).
+- **C1 · Advanced:** academic and professional English (8 lessons).
+- **C2 · Proficiency:** precision, nuance and advanced expression (9 lessons).
+
+The course contains **39 lessons and 390 vocabulary entries** in the supplied lesson data. Each lesson includes an English explanation, Arabic support, a model sentence, vocabulary with Arabic meanings and examples, audio pronunciation through the browser, and a short practice quiz. Practice includes meaning choices and true/false questions.
 
 ## How learners use it
-1. Open Home and tap **Start learning**.
-2. Complete the lesson introduction.
-3. Review the vocabulary and tap the speaker to hear English pronunciation.
-4. Answer the short meaning quiz.
-5. Earn points and unlock the next lesson.
-6. Review learned words or check progress from the bottom navigation.
+1. Start at A1 and open the first available lesson.
+2. Read the short lesson explanation in English and Arabic.
+3. Study the vocabulary and listen to the words.
+4. Complete the quick practice.
+5. Finish the lesson to unlock the next lesson; finish a level to unlock the next level.
+6. Review learned words and see progress in Profile.
 
 ## Included
-- Original LeapLingo purple and gold colors and official frog mascot.
-- Six CEFR levels (A1–C2), 39 lessons and 390 vocabulary entries from the existing lesson data.
-- Sequential lesson unlocking and local progress saving.
-- Browser text-to-speech for words and example sentences.
-- Mobile-first three-button navigation: Home, Words, Profile.
+- LeapLingo purple and gold visual identity and official frog mascot.
+- Mobile-friendly Home, Words and Profile navigation.
+- Visible course progress and sequential lesson unlocking.
+- Progress saved locally on the current browser/device.
+- Creator introduction and Instagram/Facebook links.
 
-## Audio note
-Pronunciation uses the browser's built-in Speech Synthesis voice. Audio works on supported browsers when the page is served over HTTPS (GitHub Pages is HTTPS). The learner must tap a speaker button to start playback. Available voices depend on the device and browser language settings.
+## Audio and saved progress
+Pronunciation uses the browser's built-in Speech Synthesis voice. Available voices depend on the device and browser. Progress is stored locally in the current browser and does not automatically sync to other devices.
 
-## Publish on GitHub Pages
-Replace these three files in the repository root:
-- `index.html`
-- `style.css`
-- `script.js`
-
-Keep the existing `lesson-data.js` and `images/leaplingo_mascot.png` files. Commit the changes, then wait for GitHub Pages to publish. Open the site and refresh it fully.
-
-## Progress storage
-Progress is saved in the current browser on the current device using localStorage. It does not sync between devices or browsers.
+## Publish with GitHub Pages
+Upload the contents of this ZIP to the root of your GitHub repository, keeping the `images` folder and `.github` workflow folder in place. Commit the changes to the `main` branch and allow GitHub Pages to finish deploying. The ZIP does not publish to GitHub automatically.

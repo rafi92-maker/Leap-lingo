@@ -17,27 +17,46 @@
       <span>Leap<span class="gold">Lingo</span></span>
     </a>
     <div class="stats" aria-label="Your progress">
-      <span title="Day streak">🔥 <b id="streak">0</b></span>
-      <span title="Hearts">❤️ <b id="hearts">5</b></span>
-      <span title="Points">⭐ <b id="xp">0</b></span>
+      <span title="Day streak">🔥 <b id="streak">0</b> <small>day streak</small></span>
+      <span title="Points">⭐ <b id="xp">0</b> <small>points</small></span>
     </div>
   </header>
 
   <main id="app">
     <section id="home" class="screen active">
-      <div class="welcome">
-        <div>
-          <p class="eyebrow">YOUR ENGLISH JOURNEY</p>
-          <h1>Small steps.<br><span class="gold">Big progress.</span></h1>
-          <p class="sub">Learn English every day, one easy lesson at a time.</p>
-          <button class="primary" id="continueBtn">Start learning <span>→</span></button>
+      <section class="home-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR ENGLISH JOURNEY STARTS HERE</p>
+          <h1>Welcome to<br><span class="gold">LeapLingo!</span></h1>
+          <p class="hero-sub">Your friendly place to learn English — from your first words to confident conversations.</p>
+          <div class="hero-benefits" aria-label="Learning benefits">
+            <span>📘 Short lessons</span><span>🎯 Fun practice</span><span>🌱 Real progress</span>
+          </div>
+          <button class="primary hero-cta" id="continueBtn">Start learning <span>→</span></button>
         </div>
-        <img class="hero-frog" src="images/leaplingo_mascot.png" alt="LeapLingo student frog">
-      </div>
-      <div class="section-title"><div><p class="eyebrow">YOUR PATH</p><h2>Learning path</h2></div><span class="level-pill" id="currentLevel">A1 · Beginner</span></div>
-      <div id="lessonPath" class="path"></div>
-    </section>
+        <div class="hero-art"><div class="hero-glow"></div><img class="hero-frog" src="images/leaplingo_mascot.png" alt="LeapLingo student frog mascot"><span class="hero-spark spark-one">✦</span><span class="hero-spark spark-two">✦</span></div>
+      </section>
 
+      <section class="home-dashboard" aria-label="Your learning dashboard">
+        <article class="dashboard-card progress-card">
+          <div class="dashboard-heading"><span class="dashboard-icon">🎯</span><div><p class="eyebrow">YOUR PROGRESS</p><h2>Your journey</h2></div></div>
+          <div class="progress-summary"><div class="progress-ring" id="homeProgressRing"><div><strong id="homeProgressPercent">0%</strong><small>completed</small></div></div><div class="progress-details"><p><strong id="homeLessonsDone">0</strong><span>Lessons completed</span></p><p><strong id="homeWordsDone">0</strong><span>Words learned</span></p></div></div>
+        </article>
+        <article class="dashboard-card continue-card">
+          <div class="dashboard-heading"><span class="dashboard-icon">▶</span><div><p class="eyebrow">YOUR NEXT STEP</p><h2>Continue learning</h2></div></div>
+          <div class="next-lesson-info"><span class="next-level" id="homeNextLevel">A1</span><div><small id="homeNextLabel">YOUR FIRST LESSON</small><h3 id="homeNextTitle">Let's get started!</h3><p id="homeNextDescription">A little practice every day makes a big difference.</p></div></div>
+          <button class="secondary next-lesson-button" id="homeContinueBtn" type="button">Open my lesson <span>→</span></button>
+        </article>
+      </section>
+
+      <section class="learning-overview">
+        <div class="section-title"><div><p class="eyebrow">YOUR PATH</p><h2>Learning path</h2><p class="path-hint">Six steps from beginner to advanced. Keep going at your own pace.</p></div><span class="level-pill" id="currentLevel">A1 · Beginner</span></div>
+        <div class="level-roadmap" id="homeLevelRoadmap" aria-label="English levels"></div>
+        <div id="overallProgress" class="overall-progress"><div class="overall-progress-label"><strong>Your overall progress</strong><span id="overallProgressText">0 of 39 lessons</span></div><div class="overall-track"><div id="overallProgressFill"></div></div></div>
+        <div id="lessonPath" class="path"></div>
+      </section>
+      <div class="home-motivation"><span class="motivation-trophy">🏆</span><p><strong>Learn. Practice. Improve.</strong><br><span>Every small step takes you forward!</span></p><span class="motivation-frog">🐸</span></div>
+    </section>
     <section id="lesson" class="screen">
       <div class="lesson-top">
         <button class="text-button" id="backPath">← Back</button>
@@ -66,8 +85,19 @@
         <div><strong id="profileLessons">0</strong><span>Lessons done</span></div>
         <div><strong id="profileWords">0</strong><span>Words learned</span></div>
       </div>
-      <button class="secondary" id="resetProgress">Reset my progress</button>
       <p class="small-note">Your progress is saved on this device.</p>
+      <button class="reset-button" id="resetProgress" type="button">Reset my progress</button>
+      <section class="about-card" aria-labelledby="aboutTitle">
+        <img class="about-banner" src="images/leaplingo-about-banner.png" alt="LeapLingo English learning: Learn a little, leap a lot." loading="lazy">
+        <p class="eyebrow">ABOUT THE CREATOR</p>
+        <h2 id="aboutTitle">Created by Rafi</h2>
+        <p>LeapLingo is an English-learning project designed to make learning simple, fun, and accessible for everyone.</p>
+        <h3>Follow LeapLingo</h3>
+        <div class="social-links">
+          <a class="social-link instagram" href="https://www.instagram.com/leaplingo.app/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◎</span> Instagram</a>
+          <a class="social-link facebook" href="https://www.facebook.com/share/1Rt61Qxi9V/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">f</span> Facebook</a>
+        </div>
+      </section>
     </section>
   </main>
 

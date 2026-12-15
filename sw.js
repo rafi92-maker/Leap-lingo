@@ -1,4 +1,4 @@
-const CACHE_NAME = "leaplingo-v3";
+const CACHE_NAME = "leaplingo-v4";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -10,7 +10,8 @@ const APP_FILES = [
   "./learning-libraries.js",
   "./pwa.js",
   "./manifest.webmanifest",
-  "./images/leaplingo_mascot.png"
+  "./images/leaplingo_mascot.png",
+  "./images/leaplingo-about-banner.png"
 ];
 
 self.addEventListener("install", (event) => {
