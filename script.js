@@ -84,7 +84,9 @@
       }
       wrap.append(section);
     });
-    const next=lessons.find(lesson=>!state.done.includes(lesson.id));
+    let placedLevel="";try{placedLevel=localStorage.getItem("leaplingo-placement-level")||"";}catch{}
+    const placedCourseIndex=courses.findIndex(c=>c.level===placedLevel);
+    const next=(placedCourseIndex>=0?lessons.filter(l=>courses.findIndex(c=>c.level===l.courseTitle)>=placedCourseIndex).find(l=>!state.done.includes(l.id)):null)||lessons.find(lesson=>!state.done.includes(lesson.id));
     $("#continueBtn").innerHTML=next?`Start learning <span>→</span>`:"Review your words <span>→</span>";
     const continueAction=()=>next?startLesson(next):show("words");
     $("#continueBtn").onclick=continueAction;
@@ -97,12 +99,16 @@
     const roadmap=$("#homeLevelRoadmap"); if(roadmap){roadmap.innerHTML="";courses.forEach((course,index)=>{const open=isCourseUnlocked(index),active=course===current;const item=document.createElement("div");item.className=`roadmap-level ${active?"active":""} ${open?"":"locked"}`;item.innerHTML=`<strong>${course.level}</strong><small>${open?(active?"In progress":"Unlocked"):"🔒 Locked"}</small>`;roadmap.append(item);});}
     updateStats();
   }
-  function speak(text){
+  function audioPrefs(){try{return JSON.parse(localStorage.getItem("leaplingo-audio-settings")||'{"gender":"female","speed":"0.85"}')}catch{return {gender:"female",speed:"0.85"}}}
+  function speak(text, speedOverride){
     if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){toast("Audio is not supported in this browser.");return;}
-    window.speechSynthesis.cancel(); const utterance=new SpeechSynthesisUtterance(text); utterance.lang="en-US"; utterance.rate=.82; utterance.pitch=1;
-    const voices=window.speechSynthesis.getVoices(); const voice=voices.find(v=>/^en[-_]US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
-    if(voice) utterance.voice=voice; utterance.onerror=()=>toast("Could not play audio. Please try again."); window.speechSynthesis.speak(utterance);
+    const prefs=audioPrefs(), voices=window.speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
+    const gender=prefs.gender||"female";
+    const voice=voices.find(v=>gender==="female"?/female|samantha|victoria|zira|karen|susan|moira|ava|aria/i.test(v.name):/male|daniel|david|alex|fred|james|guy|mark/i.test(v.name));
+    window.speechSynthesis.cancel(); const utterance=new SpeechSynthesisUtterance(text);utterance.lang="en-US";utterance.rate=Number(speedOverride||prefs.speed||.85);utterance.pitch=1;
+    if(voice)utterance.voice=voice;utterance.onerror=()=>toast("Audio could not play. Try another voice or browser.");window.speechSynthesis.speak(utterance);
   }
+
   function startLesson(lesson){ activeLesson=lesson; stage="intro"; show("lesson"); renderLesson(); }
   function topProgress(step,total){ $("#lessonProgress").style.width=`${Math.round(step/total*100)}%`; $("#lessonStep").textContent=`${step}/${total}`; }
   function renderLesson(){
@@ -153,8 +159,12 @@
       if(state.lastDay!==today){const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);const yesterdayKey=`${yesterday.getFullYear()}-${yesterday.getMonth()+1}-${yesterday.getDate()}`;state.streak=state.lastDay===yesterdayKey?state.streak+1:1;state.lastDay=today;}
       (activeLesson.vocabulary||[]).forEach(word=>{if(!state.words.some(item=>item.word===word.word))state.words.push({word:word.word,arabic:word.arabic,example:word.example,level:activeLesson.courseTitle||"Lesson words"});}); save();
     }
-    const box=$("#lessonContent"); box.innerHTML=`<article class="lesson-card completion-card"><div class="completion-frog">🎉🐸</div><p class="eyebrow">LESSON COMPLETE</p><h1>Excellent work!</h1><p>You finished <strong>${activeLesson.title}</strong>.</p><p class="arabic" lang="ar">أحسنت! أنهيت الدرس بنجاح.</p><div class="example">You earned ⭐ 25 points<br>You answered ${correctCount} of ${quiz.length} questions correctly.</div><button class="primary" id="backHome" type="button">Continue your journey →</button></article>`;
-    $("#lessonProgress").style.width="100%"; $("#lessonStep").textContent="Done"; $("#backHome").onclick=()=>{show("home");renderPath();}; updateStats();
+    const box=$("#lessonContent"); box.innerHTML=`<article class="lesson-card completion-card"><div class="completion-frog">🎉🐸</div><p class="eyebrow">LESSON COMPLETE</p><h1>Excellent work!</h1><p>You finished <strong>${activeLesson.title}</strong>.</p><p class="arabic" lang="ar">أحسنت! أنهيت الدرس بنجاح.</p><div class="example">You earned ⭐ 25 points<br>You answered ${correctCount} of ${quiz.length} questions correctly.</div><div class="action-row"><button class="primary" id="nextLessonBtn" type="button">Next lesson →</button><button class="secondary" id="backHome" type="button">Learning path</button></div></article>`;
+    $("#lessonProgress").style.width="100%"; $("#lessonStep").textContent="Done";
+    const nextLesson=lessons.find(l=>!state.done.includes(l.id));
+    $("#nextLessonBtn").disabled=!nextLesson;$("#nextLessonBtn").textContent=nextLesson?"Next lesson →":"All lessons completed!";
+    $("#nextLessonBtn").onclick=()=>nextLesson?startLesson(nextLesson):show("home");
+    $("#backHome").onclick=()=>{show("home");renderPath();}; updateStats();
   }
   function renderWords(){
     const box=$("#wordList");box.innerHTML="";
@@ -165,6 +175,11 @@
   }
   $("#backPath").onclick=()=>{show("home");renderPath();};
   document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>show(button.dataset.screen)));
+  const voiceGender=$("#globalVoiceGender"),voiceSpeed=$("#globalVoiceSpeed");
+  function syncAudioSettings(){const p=audioPrefs();if(voiceGender)voiceGender.value=p.gender||"female";if(voiceSpeed)voiceSpeed.value=p.speed||"0.85";}
+  function saveAudioSettings(){try{localStorage.setItem("leaplingo-audio-settings",JSON.stringify({gender:voiceGender?.value||"female",speed:voiceSpeed?.value||"0.85"}));}catch{}}
+  voiceGender?.addEventListener("change",saveAudioSettings);voiceSpeed?.addEventListener("change",saveAudioSettings);
+  $("#testGlobalVoice")?.addEventListener("click",()=>{saveAudioSettings();speak("Hello! Welcome to LeapLingo. Let's learn English together.");});syncAudioSettings();
   const resetButton=$("#resetProgress"); if(resetButton) resetButton.onclick=()=>{if(confirm("Are you sure you want to reset all your progress on this device?")){state={...empty,done:[],words:[]};save();renderPath();show("home");toast("Your progress has been reset.");}};
   if("speechSynthesis" in window) window.speechSynthesis.getVoices();
   updateStats(); renderPath();

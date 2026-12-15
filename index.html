@@ -87,9 +87,17 @@
         <button class="studio-tile" data-tool="listening"><span>🎧</span><strong>Listening</strong><small>Listen and understand</small></button>
         <button class="studio-tile" data-tool="certificate"><span>🏅</span><strong>Certificates</strong><small>Celebrate completed levels</small></button>
       </div>
-      <div id="studioPanel" class="studio-panel" aria-live="polite"><div class="studio-welcome"><span>🐸</span><div><h2>Choose a learning tool</h2><p>Pick one of the activities above to begin. Your practice is saved on this device.</p></div></div><div class="voice-settings"><strong>Audio settings</strong><label>Voice <select id="voiceGender" class="tool-select"><option value="female">Female</option><option value="male">Male</option></select></label><label>Speed <select id="voiceSpeed" class="tool-select"><option value="0.65">Slow</option><option value="0.85" selected>Normal</option><option value="1.05">Fast</option></select></label></div></div>
+      <div id="studioPanel" class="studio-panel" aria-live="polite"><div class="studio-welcome"><span>🐸</span><div><h2>Choose a learning tool</h2><p>Pick one of the activities above to begin. Your practice is saved on this device.</p></div></div></div>
     </section>
 
+    <section id="settings" class="screen">
+      <p class="eyebrow">YOUR PREFERENCES</p><h1>Settings <span class="gold">⚙️</span></h1>
+      <p class="sub">Choose how LeapLingo looks and sounds. These settings apply across the whole app.</p>
+      <div class="studio-activity settings-card"><h2>Audio preferences</h2>
+        <label class="tool-label" for="globalVoiceGender">English voice</label><select id="globalVoiceGender" class="tool-select"><option value="female">Female voice</option><option value="male">Male voice</option></select>
+        <label class="tool-label" for="globalVoiceSpeed">Speaking speed</label><select id="globalVoiceSpeed" class="tool-select"><option value="0.65">Slow</option><option value="0.85">Normal</option><option value="1.05">Fast</option></select>
+        <button class="secondary" id="testGlobalVoice" type="button">🔊 Test voice</button><p class="tool-muted">Available voices depend on voices installed in your browser or device.</p></div>
+    </section>
     <section id="profile" class="screen">
       <p class="eyebrow">YOUR PROGRESS</p>
       <h1>My journey <span class="gold">🌱</span></h1>
@@ -123,6 +131,7 @@
     <button class="nav-item" data-screen="words"><span>📖</span>Words</button>
     <button class="nav-item" data-screen="studio"><span>✨</span>Studio</button>
     <button class="nav-item" data-screen="profile"><span>👤</span>Profile</button>
+    <button class="nav-item" data-screen="settings"><span>⚙️</span>Settings</button>
   </nav>
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="lesson-data.js"></script>

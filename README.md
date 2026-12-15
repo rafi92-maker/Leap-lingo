@@ -50,3 +50,14 @@ The Learning Studio adds an optional placement check, level-filtered grammar les
 - Social links are Instagram and Facebook only; YouTube is not included.
 
 Note: voice availability depends on the browser and operating system. Placement is an estimate, not an accredited CEFR assessment. Certificates are course-completion records, not externally accredited qualifications.
+
+
+## Final refinement build
+- Added Settings to the persistent bottom navigation (Home, Words, Studio, Profile, Settings).
+- Centralized voice gender and speed preferences so lesson audio and Studio audio use the same saved settings.
+- Listening practice now contains 10 distinct passages and questions for each CEFR level (A1–C2); slow playback uses an explicit slower speech rate.
+- Placement recommendation unlocks the path through the assessed level and directs the learner to begin at that level.
+- Certificate setup includes learner name, landscape/portrait, font, and three visual styles. The print stylesheet hides the print control from the printed/PDF output.
+- Lesson completion offers a clear Next lesson action and a Learning path action. Speaking and Writing Studio tiles are removed for this build.
+
+Audio voice availability depends on the voices installed by the user's browser/operating system. This build was syntax-checked and statically inspected; it has not been tested on every browser/device.
