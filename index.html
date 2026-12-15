@@ -73,6 +73,24 @@
       <div id="wordList" class="word-list"></div>
     </section>
 
+
+    <section id="studio" class="screen">
+      <p class="eyebrow">YOUR ENGLISH TOOLKIT</p>
+      <h1>Learning Studio <span class="gold">✨</span></h1>
+      <p class="sub">Explore grammar, verbs, listening, speaking and writing in one place.</p>
+      <div class="studio-grid">
+        <button class="studio-tile" data-tool="placement"><span>🎯</span><strong>Level Check</strong><small>Find your starting level</small></button>
+        <button class="studio-tile" data-tool="grammar"><span>📘</span><strong>Grammar</strong><small>Learn rules with examples</small></button>
+        <button class="studio-tile" data-tool="verbs"><span>🔤</span><strong>Verb Library</strong><small>Base, past and past participle</small></button>
+        <button class="studio-tile" data-tool="review"><span>🧠</span><strong>Smart Review</strong><small>Practise saved words</small></button>
+        <button class="studio-tile" data-tool="listening"><span>🎧</span><strong>Listening</strong><small>Listen and understand</small></button>
+        <button class="studio-tile" data-tool="speaking"><span>🎙️</span><strong>Speaking</strong><small>Practise saying a sentence</small></button>
+        <button class="studio-tile" data-tool="writing"><span>✍️</span><strong>Writing</strong><small>Build clear sentences</small></button>
+        <button class="studio-tile" data-tool="certificate"><span>🏅</span><strong>Certificates</strong><small>Celebrate completed levels</small></button>
+      </div>
+      <div id="studioPanel" class="studio-panel" aria-live="polite"><div class="studio-welcome"><span>🐸</span><div><h2>Choose a learning tool</h2><p>Pick one of the activities above to begin. Your practice is saved on this device.</p></div></div></div>
+    </section>
+
     <section id="profile" class="screen">
       <p class="eyebrow">YOUR PROGRESS</p>
       <h1>My journey <span class="gold">🌱</span></h1>
@@ -86,7 +104,7 @@
         <div><strong id="profileWords">0</strong><span>Words learned</span></div>
       </div>
       <p class="small-note">Your progress is saved on this device.</p>
-      <button class="reset-button" id="resetProgress" type="button">Reset my progress</button>
+      <details class="danger-settings"><summary>Progress settings</summary><p>Only reset your learning history if you really want to start again.</p><button class="reset-button" id="resetProgress" type="button">Reset my progress</button></details>
       <section class="about-card" aria-labelledby="aboutTitle">
         <img class="about-banner" src="images/leaplingo-about-banner.png" alt="LeapLingo English learning: Learn a little, leap a lot." loading="lazy">
         <p class="eyebrow">ABOUT THE CREATOR</p>
@@ -104,10 +122,13 @@
   <nav class="bottom-nav" aria-label="Main navigation">
     <button class="nav-item selected" data-screen="home"><span>🏠</span>Home</button>
     <button class="nav-item" data-screen="words"><span>📖</span>Words</button>
+    <button class="nav-item" data-screen="studio"><span>✨</span>Studio</button>
     <button class="nav-item" data-screen="profile"><span>👤</span>Profile</button>
   </nav>
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="lesson-data.js"></script>
+  <script src="library-data.js"></script>
   <script src="script.js"></script>
+  <script src="studio.js"></script>
 </body>
 </html>

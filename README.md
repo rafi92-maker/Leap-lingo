@@ -32,3 +32,7 @@ Pronunciation uses the browser's built-in Speech Synthesis voice. Available voic
 
 ## Publish with GitHub Pages
 Upload the contents of this ZIP to the root of your GitHub repository, keeping the `images` folder and `.github` workflow folder in place. Commit the changes to the `main` branch and allow GitHub Pages to finish deploying. The ZIP does not publish to GitHub automatically.
+
+## Learning Studio additions
+
+The Learning Studio adds an optional placement check, level-filtered grammar lessons and verb library, review of words saved after completed lessons, listening comprehension, browser-supported speaking practice, a guided writing checklist, and printable level-completion certificates. These activities run locally in the browser. The placement check is an informal recommendation, not an official CEFR assessment; the writing activity is a basic checklist, not AI grammar correction. Speech recognition depends on browser support and microphone permission.
