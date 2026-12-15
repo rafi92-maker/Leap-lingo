@@ -1,4 +1,4 @@
-const CACHE_NAME = "leaplingo-v6";
+const CACHE_NAME = "leaplingo-v8";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -7,9 +7,9 @@ const APP_FILES = [
   "./library-data.js",
   "./script.js",
   "./studio.js",
-  "./pwa.js",
+  "./pwa.js",\n  "./supabase-config.js",\n  "./account-sync.js",\n  "./account-sync.css",
   "./learning-libraries.js",
-  "./pwa.js",
+  "./pwa.js",\n  "./supabase-config.js",\n  "./account-sync.js",\n  "./account-sync.css",
   "./manifest.webmanifest",
   "./images/leaplingo_mascot.png",
   "./images/leaplingo-about-banner.png"

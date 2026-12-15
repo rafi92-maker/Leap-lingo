@@ -5,7 +5,7 @@
   const screens = [...document.querySelectorAll(".screen")];
   const KEY = "leaplingo-simple-progress-v2";
   const LEGACY_KEYS = ["leaplingo-simple-progress-v1", "leaplingo-learning-progress-v1"];
-  const empty = {done:[], xp:0, streak:0, lastDay:"", words:[], currentLessonId:""};
+  const empty = {done:[], xp:0, streak:0, lastDay:"", words:[], currentLessonId:"", lessonSession:null};
   const levelNotes = {
     a1:"Start with everyday words, introductions, numbers and simple requests.",
     a2:"Build everyday conversations and talk about familiar situations.",
@@ -29,7 +29,7 @@
         raw = {...empty, done:migratedDone, xp:Number(raw.xp)||0, currentLessonId:typeof raw.lastLessonId === "string" ? raw.lastLessonId : ""};
       }
       if (!raw || !Array.isArray(raw.done)) return {...empty};
-      return {...empty, ...raw, done:[...new Set(raw.done.filter(id => typeof id === "string"))], words:Array.isArray(raw.words)?raw.words:[], currentLessonId:typeof raw.currentLessonId==="string"?raw.currentLessonId:""};
+      return {...empty, ...raw, done:[...new Set(raw.done.filter(id => typeof id === "string"))], words:Array.isArray(raw.words)?raw.words:[], currentLessonId:typeof raw.currentLessonId==="string"?raw.currentLessonId:"", lessonSession:raw.lessonSession&&typeof raw.lessonSession==="object"?raw.lessonSession:null};
     } catch { return {...empty}; }
   }
   function save(){
@@ -112,7 +112,7 @@
       wrap.append(section);
     });
     const next=getNextLesson();
-    $("#continueBtn").innerHTML=next?`Start learning <span>→</span>`:"Review your words <span>→</span>";
+    $("#continueBtn").innerHTML=next?`${state.done.length || state.lessonSession ? "Continue learning" : "Start learning"} <span>→</span>`:"Review your words <span>→</span>";
     const continueAction=()=>next?startLesson(next):show("words");
     $("#continueBtn").onclick=continueAction;
     const placementIndex=getPlacementIndex();
@@ -131,20 +131,40 @@
     if(voice)utterance.voice=voice;utterance.onerror=()=>toast("Audio could not play. Try another voice or browser.");window.speechSynthesis.speak(utterance);
   }
 
-  function startLesson(lesson){ activeLesson=lesson; state.currentLessonId=lesson.id; save(); stage="intro"; show("lesson"); renderLesson(); }
+  function persistLessonSession(){
+    if(!activeLesson || state.done.includes(activeLesson.id)) return;
+    state.currentLessonId=activeLesson.id;
+    state.lessonSession={lessonId:activeLesson.id,stage,qIndex,correctCount,quiz,answered:!!(state.lessonSession&&state.lessonSession.answered),answerCorrect:state.lessonSession?.answerCorrect??null};
+    save();
+  }
+  function startLesson(lesson){
+    const resume=state.lessonSession && state.lessonSession.lessonId===lesson.id && !state.done.includes(lesson.id);
+    activeLesson=lesson;
+    if(resume){
+      stage=["intro","words","quiz"].includes(state.lessonSession.stage)?state.lessonSession.stage:"intro";
+      qIndex=Number.isInteger(state.lessonSession.qIndex)?state.lessonSession.qIndex:0;
+      correctCount=Number(state.lessonSession.correctCount)||0;
+      quiz=Array.isArray(state.lessonSession.quiz)?state.lessonSession.quiz:[];
+    } else {
+      state.currentLessonId=lesson.id; stage="intro"; qIndex=0; correctCount=0; quiz=[];
+      state.lessonSession={lessonId:lesson.id,stage:"intro",qIndex:0,correctCount:0,quiz:[],answered:false,answerCorrect:null};
+      save();
+    }
+    show("lesson"); renderLesson();
+  }
   function topProgress(step,total){ $("#lessonProgress").style.width=`${Math.round(step/total*100)}%`; $("#lessonStep").textContent=`${step}/${total}`; }
   function renderLesson(){
     const box=$("#lessonContent");
     if(stage==="intro"){
       topProgress(1,3);
       box.innerHTML=`<article class="lesson-card"><p class="eyebrow">${activeLesson.courseTitle||"YOUR LESSON"}</p><h1>${activeLesson.title}</h1><p>${activeLesson.explanation}</p><p class="arabic" lang="ar">${activeLesson.arabicExplanation}</p><div class="example">${activeLesson.model}<br><button class="listen" id="listenModel" type="button">🔊 Listen</button></div><p class="sub">First, learn these useful words. Take your time!</p><div class="action-row"><button class="primary" id="toWords" type="button">Learn words →</button></div></article>`;
-      $("#listenModel").onclick=()=>speak(activeLesson.model); $("#toWords").onclick=()=>{stage="words";renderLesson();};
+      $("#listenModel").onclick=()=>speak(activeLesson.model); $("#toWords").onclick=()=>{stage="words";persistLessonSession();renderLesson();};
     } else if(stage==="words"){
       topProgress(2,3); const words=activeLesson.vocabulary||[];
       box.innerHTML=`<article class="lesson-card"><p class="eyebrow">STEP 2 · VOCABULARY</p><h1>Learn the words</h1><p class="sub">Read the meaning and example. Tap the speaker to listen.</p><div id="lessonWords"></div><div class="action-row"><button class="primary" id="toQuiz" type="button">Practice →</button></div></article>`;
       const list=$("#lessonWords");
       words.forEach(word=>{const row=document.createElement("div");row.className="vocab-card";row.innerHTML=`<div><strong>${word.word}</strong><p class="arabic" lang="ar">${word.arabic}</p><p>${word.example}</p></div><button class="listen" type="button" aria-label="Listen to ${word.word}">🔊</button>`;row.querySelector("button").onclick=()=>speak(word.word);list.append(row);});
-      $("#toQuiz").onclick=()=>{makeQuiz();stage="quiz";renderLesson();};
+      $("#toQuiz").onclick=()=>{makeQuiz();stage="quiz";persistLessonSession();renderLesson();};
     } else renderQuestion();
   }
   function makeQuiz(){
@@ -156,14 +176,15 @@
       }
       const distractors=words.filter(item=>item!==word).sort(()=>Math.random()-.5).slice(0,3);
       return {type:"choice",word,choices:[word,...distractors].sort(()=>Math.random()-.5)};
-    }); qIndex=0; correctCount=0;
+    }); qIndex=0; correctCount=0; if(activeLesson){state.lessonSession={lessonId:activeLesson.id,stage:"quiz",qIndex,correctCount,quiz,answered:false,answerCorrect:null};save();}
   }
   function answerQuestion(correct,button){
     if($("#nextQuestion").hidden===false)return;
     if(correct){correctCount++;state.xp+=10;$("#feedback").textContent="Excellent! Correct answer. ⭐";$("#feedback").className="feedback good";}
     else {$("#feedback").textContent=`Good try! The correct meaning is: ${quiz[qIndex].word.arabic}`;$("#feedback").className="feedback bad";}
     if(button)button.classList.add(correct?"correct":"wrong");
-    [...$("#answers").children].forEach(item=>item.disabled=true); $("#nextQuestion").hidden=false; save();
+    [...$("#answers").children].forEach(item=>item.disabled=true); $("#nextQuestion").hidden=false;
+    state.lessonSession={lessonId:activeLesson.id,stage:"quiz",qIndex,correctCount,quiz,answered:true,answerCorrect:!!correct}; save();
   }
   function renderQuestion(){
     topProgress(3,3); if(qIndex>=quiz.length){finishLesson();return;}
@@ -172,7 +193,14 @@
     $("#hearQuestion").onclick=()=>speak(q.word.word); const answers=$("#answers");
     if(q.type==="choice") q.choices.forEach(choice=>{const button=document.createElement("button");button.className="answer";button.textContent=choice.arabic;button.onclick=()=>answerQuestion(choice===q.word,button);answers.append(button);});
     else [true,false].forEach(value=>{const button=document.createElement("button");button.className="answer";button.textContent=value?"True":"False";button.onclick=()=>answerQuestion(value===q.correct,button);answers.append(button);});
-    $("#nextQuestion").onclick=()=>{qIndex++;renderQuestion();};
+    const savedAnswer=state.lessonSession&&state.lessonSession.lessonId===activeLesson.id&&state.lessonSession.qIndex===qIndex&&state.lessonSession.answered;
+    if(savedAnswer){
+      [...answers.children].forEach(item=>{item.disabled=true;});
+      const fb=$("#feedback"); fb.textContent=state.lessonSession.answerCorrect?"Excellent! Correct answer. ⭐":`Good try! The correct meaning is: ${q.word.arabic}`;
+      fb.className=`feedback ${state.lessonSession.answerCorrect?"good":"bad"}`;
+      $("#nextQuestion").hidden=false;
+    }
+    $("#nextQuestion").onclick=()=>{qIndex++;state.lessonSession={lessonId:activeLesson.id,stage:"quiz",qIndex,correctCount,quiz,answered:false,answerCorrect:null};save();renderQuestion();};
   }
   function finishLesson(){
     const id=activeLesson.id;
@@ -183,6 +211,7 @@
     }
     // The next lesson follows the learner's placement level and the current course sequence.
     state.currentLessonId="";
+    state.lessonSession=null;
     const nextLesson=getNextLesson();
     state.currentLessonId=nextLesson?nextLesson.id:"";
     save();
@@ -206,7 +235,7 @@
   function saveAudioSettings(){try{localStorage.setItem("leaplingo-audio-settings",JSON.stringify({gender:voiceGender?.value||"female",speed:voiceSpeed?.value||"0.85"}));}catch{}}
   voiceGender?.addEventListener("change",saveAudioSettings);voiceSpeed?.addEventListener("change",saveAudioSettings);
   $("#testGlobalVoice")?.addEventListener("click",()=>{saveAudioSettings();speak("Hello! Welcome to LeapLingo. Let's learn English together.");});syncAudioSettings();
-  const resetButton=$("#resetProgress"); if(resetButton) resetButton.onclick=()=>{if(confirm("Are you sure you want to reset all your progress on this device?")){state={...empty,done:[],words:[],currentLessonId:""};save();renderPath();show("home");toast("Your progress has been reset.");}};
+  const resetButton=$("#resetProgress"); if(resetButton) resetButton.onclick=()=>{if(confirm("Are you sure you want to reset all your progress on this device?")){state={...empty,done:[],words:[],currentLessonId:"",lessonSession:null};save();renderPath();show("home");toast("Your progress has been reset.");}};
   if("speechSynthesis" in window) window.speechSynthesis.getVoices();
   updateStats(); renderPath();
 })();

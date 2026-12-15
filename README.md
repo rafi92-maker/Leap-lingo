@@ -73,3 +73,29 @@ Audio voice availability depends on the voices installed by the user's browser/o
 - The service-worker cache was versioned and now includes the Studio script; PWA registration and the web manifest are linked from the main page.
 
 Progress and placement are stored locally in the browser on the device. They do not automatically sync between devices. Browser voice availability varies by device and browser.
+
+
+## Learning progress and resume behavior
+
+The learning flow saves progress automatically in the browser's local storage.
+- Leaving an unfinished lesson resumes at the same step and question.
+- An answered quiz question remains answered after reopening, so XP cannot be earned twice for it.
+- Completing a lesson marks it complete and points Continue Learning to the next eligible lesson in the learner's placement path.
+- Progress is stored per browser and device. It does not automatically sync between devices or browsers; use the same browser/profile and keep the project at the same location when running the local `index.html` file.
+- Clearing browser data or resetting progress removes the local saved progress.
+
+
+## Cloud accounts and cross-device sync (setup required)
+
+The app includes an optional Supabase email/password account and learner-progress sync integration.
+It is **not active until a project is configured**:
+
+1. Create a Supabase project.
+2. In `supabase-config.js`, set `url` to the project's Project URL and `anonKey` to its public anon key. The anon key is intended for browser use; never put a `service_role` key in this file.
+3. Open the Supabase SQL Editor and run `supabase/schema.sql`.
+4. In Supabase Authentication settings, configure email confirmation and the allowed site/redirect URLs for your deployed site.
+5. Deploy the updated files over the existing GitHub Pages site and test sign-up, email confirmation, sign-in, sign-out, and progress sync on two devices.
+
+Learner progress is stored in the `learner_progress` table. Row Level Security restricts each account to its own row. Until setup is complete, the app continues saving progress locally on the current browser/device. Cloud sync requires an internet connection.
+
+This is an initial account/sync integration scaffold. It does not yet provide password reset UI, social login, server-side AI features, or conflict-resolution history. Test with non-critical sample progress before using it for real learner records.
