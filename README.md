@@ -36,3 +36,17 @@ Upload the contents of this ZIP to the root of your GitHub repository, keeping t
 ## Learning Studio additions
 
 The Learning Studio adds an optional placement check, level-filtered grammar lessons and verb library, review of words saved after completed lessons, listening comprehension, browser-supported speaking practice, a guided writing checklist, and printable level-completion certificates. These activities run locally in the browser. The placement check is an informal recommendation, not an official CEFR assessment; the writing activity is a basic checklist, not AI grammar correction. Speech recognition depends on browser support and microphone permission.
+
+
+## Learning Studio improvements
+- Listening now includes multiple passages and questions across levels, with replay and slow playback.
+- Audio settings allow a preferred voice style (female/male where the device provides a matching voice) and slow/normal/fast playback.
+- Placement results save a recommended level and unlock the learning path up to that level.
+- Smart Review is organized into three progressive practice stages.
+- Vocabulary Library and Verb Library can be filtered by CEFR level and searched.
+- Certificates ask for the learner's name and open a print-ready certificate for completed levels.
+- Speaking and Writing tiles are temporarily hidden while those features are being redesigned.
+- My Words includes search and level grouping.
+- Social links are Instagram and Facebook only; YouTube is not included.
+
+Note: voice availability depends on the browser and operating system. Placement is an estimate, not an accredited CEFR assessment. Certificates are course-completion records, not externally accredited qualifications.

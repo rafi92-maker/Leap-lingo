@@ -45,7 +45,12 @@
     window.scrollTo({top:0,behavior:"smooth"});
     if(id==="home") renderPath(); if(id==="words") renderWords();
   }
-  function isCourseUnlocked(index){ return index===0 || courses[index-1].lessons.every(lesson=>state.done.includes(lesson.id)); }
+  function isCourseUnlocked(index){
+    let placed = ""; try { placed = localStorage.getItem("leaplingo-placement-level") || ""; } catch {}
+    const placedIndex = courses.findIndex(c=>c.level===placed);
+    if(placedIndex>=0 && index<=placedIndex) return true;
+    return index===0 || courses[index-1].lessons.every(lesson=>state.done.includes(lesson.id));
+  }
   function isLessonUnlocked(courseIndex, lessonIndex){
     if(!isCourseUnlocked(courseIndex)) return false;
     if(lessonIndex===0) return true;
@@ -146,15 +151,17 @@
     if(!state.done.includes(id)){
       state.done.push(id); state.xp+=25; const today=dayKey();
       if(state.lastDay!==today){const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);const yesterdayKey=`${yesterday.getFullYear()}-${yesterday.getMonth()+1}-${yesterday.getDate()}`;state.streak=state.lastDay===yesterdayKey?state.streak+1:1;state.lastDay=today;}
-      (activeLesson.vocabulary||[]).forEach(word=>{if(!state.words.some(item=>item.word===word.word))state.words.push({word:word.word,arabic:word.arabic,example:word.example});}); save();
+      (activeLesson.vocabulary||[]).forEach(word=>{if(!state.words.some(item=>item.word===word.word))state.words.push({word:word.word,arabic:word.arabic,example:word.example,level:activeLesson.courseTitle||"Lesson words"});}); save();
     }
     const box=$("#lessonContent"); box.innerHTML=`<article class="lesson-card completion-card"><div class="completion-frog">🎉🐸</div><p class="eyebrow">LESSON COMPLETE</p><h1>Excellent work!</h1><p>You finished <strong>${activeLesson.title}</strong>.</p><p class="arabic" lang="ar">أحسنت! أنهيت الدرس بنجاح.</p><div class="example">You earned ⭐ 25 points<br>You answered ${correctCount} of ${quiz.length} questions correctly.</div><button class="primary" id="backHome" type="button">Continue your journey →</button></article>`;
     $("#lessonProgress").style.width="100%"; $("#lessonStep").textContent="Done"; $("#backHome").onclick=()=>{show("home");renderPath();}; updateStats();
   }
   function renderWords(){
     const box=$("#wordList");box.innerHTML="";
-    if(!state.words.length){box.innerHTML='<p class="sub">Finish your first lesson and your learned words will appear here.</p>';return;}
-    state.words.slice().reverse().forEach(word=>{const tile=document.createElement("div");tile.className="word-tile";tile.innerHTML=`<strong>${word.word}</strong><p class="arabic" lang="ar">${word.arabic}</p><p>${word.example}</p><button class="listen" type="button">🔊 Listen</button>`;tile.querySelector("button").onclick=()=>speak(word.word);box.append(tile);});
+    if(!state.words.length){box.innerHTML='<p class="sub">Finish a lesson to build your personal vocabulary collection. Words will be grouped here for easy review.</p>';return;}
+    box.innerHTML='<div class="word-tools"><input id="myWordSearch" class="tool-input" placeholder="Search your words…"><select id="myWordLevel" class="tool-select"><option value="all">All lessons</option></select><span class="small-note">'+state.words.length+' saved words</span></div><div id="myWordGroups"></div>';
+    const sel=box.querySelector('#myWordLevel'); [...new Set(state.words.map(w=>w.level||"Lesson words"))].forEach(l=>sel.insertAdjacentHTML('beforeend',`<option>${l}</option>`));
+    const draw=()=>{const q=box.querySelector('#myWordSearch').value.toLowerCase(), l=sel.value; const arr=state.words.filter(w=>(l==='all'||(w.level||"Lesson words")===l)&&[w.word,w.arabic,w.example].join(' ').toLowerCase().includes(q));const groups={};arr.forEach(w=>(groups[w.level||"Lesson words"]??=[]).push(w));box.querySelector('#myWordGroups').innerHTML=Object.entries(groups).map(([name,ws])=>`<section class="word-group"><h2>${name} <small>${ws.length} words</small></h2><div class="word-grid">${ws.map(w=>`<article class="word-tile"><strong>${w.word}</strong><p class="arabic" lang="ar">${w.arabic||''}</p><p>${w.example||''}</p><button class="listen" data-word="${w.word.replace(/"/g,'&quot;')}">🔊 Listen</button></article>`).join('')}</div></section>`).join('')||'<p>No matching words. Try another search.</p>';box.querySelectorAll('[data-word]').forEach(b=>b.onclick=()=>speak(b.dataset.word));};box.querySelector('#myWordSearch').oninput=draw;sel.onchange=draw;draw();
   }
   $("#backPath").onclick=()=>{show("home");renderPath();};
   document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>show(button.dataset.screen)));
