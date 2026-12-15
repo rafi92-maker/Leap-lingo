@@ -178,3 +178,31 @@ main{max-width:920px;margin:0 auto;padding:26px 22px 50px}.screen{display:none}.
 @media(max-width:420px){.continue-card .next-lesson-info{grid-template-columns:auto minmax(0,1fr)}.continue-card .next-level{width:auto;min-width:54px}}
 /* Print controls never appear on the exported certificate page. */
 @media print{.actions{display:none!important}}
+
+
+/* Word Garden and certificate live customizer */
+.word-garden-intro{display:flex;flex-direction:column;gap:5px;padding:18px 20px;margin:18px 0 22px;border:1px solid rgba(122,92,174,.18);border-radius:18px;background:linear-gradient(135deg,rgba(111,77,170,.08),rgba(241,194,82,.10));color:var(--ink,#25264a)}
+.word-garden-intro span{color:var(--muted,#77788b);font-size:.92rem}
+.certificate-live-wrap{margin:22px 0;padding:16px;border:1px solid rgba(100,80,140,.18);border-radius:18px;background:#f7f5fb}
+.certificate-live-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;font-size:.78rem;font-weight:900;letter-spacing:.12em;color:#62518a}
+.certificate-live-heading span{font-size:.72rem;letter-spacing:0;font-weight:600;color:#858197}
+.certificate-live{--cert-accent:#c49a38;--cert-ink:#202b4c;--cert-paper:#fffdf7;aspect-ratio:1.414/1;width:100%;max-width:680px;margin:auto;padding:12px;background:var(--cert-paper);color:var(--cert-ink);box-shadow:0 8px 24px #24203a18}
+.certificate-live.classic{--cert-accent:#31527b;--cert-paper:#fff}
+.certificate-live.modern{--cert-accent:#7b68a6;--cert-paper:#fff}
+.certificate-live-inner{height:100%;min-height:205px;border:2px solid var(--cert-accent);outline-offset:-7px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;position:relative}
+.certificate-live.double .certificate-live-inner{outline:1px solid var(--cert-accent);outline-offset:-7px}
+.certificate-live.corner .certificate-live-inner:before,.certificate-live.corner .certificate-live-inner:after,.certificate-live.ornate .certificate-live-inner:before,.certificate-live.ornate .certificate-live-inner:after{content:"✦";position:absolute;color:var(--cert-accent);font-size:22px}
+.certificate-live.corner .certificate-live-inner:before,.certificate-live.ornate .certificate-live-inner:before{top:8px;left:12px}
+.certificate-live.corner .certificate-live-inner:after,.certificate-live.ornate .certificate-live-inner:after{right:12px;bottom:8px}
+.certificate-live.ornate .certificate-live-inner{outline:3px double var(--cert-accent);outline-offset:-8px}
+.certificate-live.geometric .certificate-live-inner{border:4px double var(--cert-accent);border-radius:3px}
+.certificate-live.geometric .certificate-live-inner:before{content:"◆  ◆  ◆";position:absolute;top:7px;color:var(--cert-accent);letter-spacing:12px}
+.certificate-live.minimal .certificate-live-inner{border-width:1px}
+.certificate-live-inner small{font-size:8px;letter-spacing:2px;color:var(--cert-accent);font-weight:800}
+.certificate-live-inner>b{font-size:clamp(17px,3vw,28px);margin:4px 0}
+.certificate-live-inner h3{font-size:clamp(10px,1.8vw,17px);letter-spacing:1.5px;margin:4px 0;color:var(--cert-ink)}
+.certificate-live-inner p{font-size:clamp(8px,1.3vw,11px);margin:4px;color:#737383}
+.certificate-live-inner strong{font-size:clamp(17px,3vw,27px);color:var(--cert-accent);font-weight:600;border-bottom:1px solid var(--cert-accent);padding:3px 12px}
+.certificate-live-inner h4{font-size:clamp(10px,1.5vw,14px);margin:7px 0;color:var(--cert-accent)}
+.certificate-live-inner i{font-size:9px;color:#85818a;margin-top:8px}
+@media(max-width:520px){.certificate-live-wrap{padding:10px}.certificate-live{padding:7px}.certificate-live-inner{min-height:145px;padding:8px}.certificate-live-inner small{letter-spacing:1px}}

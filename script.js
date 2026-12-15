@@ -115,13 +115,9 @@
     $("#continueBtn").innerHTML=next?`Start learning <span>→</span>`:"Review your words <span>→</span>";
     const continueAction=()=>next?startLesson(next):show("words");
     $("#continueBtn").onclick=continueAction;
-    const homeContinue=$("#homeContinueBtn"); if(homeContinue) homeContinue.onclick=continueAction;
     const placementIndex=getPlacementIndex();
     const current=courses.find((course,index)=>index >= Math.max(0,placementIndex) && isCourseUnlocked(index) && course.lessons.some(lesson=>!state.done.includes(lesson.id)))||courses[courses.length-1];
     $("#currentLevel").textContent=current?.level||"A1 · Beginner";
-    const nextLevel=$("#homeNextLevel"), nextTitle=$("#homeNextTitle"), nextLabel=$("#homeNextLabel"), nextDesc=$("#homeNextDescription");
-    if(next){if(nextLevel)nextLevel.textContent=next.courseTitle||"A1";if(nextTitle)nextTitle.textContent=next.title;if(nextLabel)nextLabel.textContent=state.done.length?"READY FOR YOUR NEXT LESSON":"YOUR FIRST LESSON";if(nextDesc)nextDesc.textContent=next.explanation||"A little practice every day makes a big difference.";}
-    else {if(nextLevel)nextLevel.textContent="✓";if(nextTitle)nextTitle.textContent="You completed every lesson!";if(nextLabel)nextLabel.textContent="AMAZING PROGRESS";if(nextDesc)nextDesc.textContent="Review your words and keep your English growing.";}
     const roadmap=$("#homeLevelRoadmap"); if(roadmap){roadmap.innerHTML="";courses.forEach((course,index)=>{const open=isCourseUnlocked(index),active=course===current;const item=document.createElement("div");item.className=`roadmap-level ${active?"active":""} ${open?"":"locked"}`;item.innerHTML=`<strong>${course.level}</strong><small>${open?(active?"In progress":"Unlocked"):"🔒 Locked"}</small>`;roadmap.append(item);});}
     updateStats();
   }

@@ -1,4 +1,4 @@
-const CACHE_NAME = "leaplingo-v5";
+const CACHE_NAME = "leaplingo-v6";
 const APP_FILES = [
   "./",
   "./index.html",
