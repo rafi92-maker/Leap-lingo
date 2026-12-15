@@ -5,7 +5,7 @@
   const screens = [...document.querySelectorAll(".screen")];
   const KEY = "leaplingo-simple-progress-v2";
   const LEGACY_KEYS = ["leaplingo-simple-progress-v1", "leaplingo-learning-progress-v1"];
-  const empty = {done:[], xp:0, streak:0, lastDay:"", words:[]};
+  const empty = {done:[], xp:0, streak:0, lastDay:"", words:[], currentLessonId:""};
   const levelNotes = {
     a1:"Start with everyday words, introductions, numbers and simple requests.",
     a2:"Build everyday conversations and talk about familiar situations.",
@@ -23,11 +23,24 @@
     try {
       let raw = JSON.parse(localStorage.getItem(KEY) || "null");
       if (!raw) for (const key of LEGACY_KEYS) { raw = JSON.parse(localStorage.getItem(key) || "null"); if(raw) break; }
+      // Migrate the earlier dashboard progress format as well as the previous app format.
+      if (raw && !Array.isArray(raw.done) && raw.completed && typeof raw.completed === "object") {
+        const migratedDone = Object.keys(raw.completed).filter(id => raw.completed[id] === true);
+        raw = {...empty, done:migratedDone, xp:Number(raw.xp)||0, currentLessonId:typeof raw.lastLessonId === "string" ? raw.lastLessonId : ""};
+      }
       if (!raw || !Array.isArray(raw.done)) return {...empty};
-      return {...empty, ...raw, done:raw.done, words:Array.isArray(raw.words)?raw.words:[]};
+      return {...empty, ...raw, done:[...new Set(raw.done.filter(id => typeof id === "string"))], words:Array.isArray(raw.words)?raw.words:[], currentLessonId:typeof raw.currentLessonId==="string"?raw.currentLessonId:""};
     } catch { return {...empty}; }
   }
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} updateStats(); }
+  function save(){
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      // Keep the legacy dashboard summary in sync for older components still reading it.
+      const completed = Object.fromEntries(state.done.map(id => [id, true]));
+      localStorage.setItem("leaplingo-learning-progress-v1", JSON.stringify({completed, xp:state.xp, lastLessonId:state.currentLessonId || null, passedLevels:{}}));
+    } catch {}
+    updateStats();
+  }
   function dayKey(){ const d=new Date(); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; }
   function updateStats(){
     $("#xp").textContent=state.xp; $("#streak").textContent=state.streak;
@@ -45,9 +58,13 @@
     window.scrollTo({top:0,behavior:"smooth"});
     if(id==="home") renderPath(); if(id==="words") renderWords();
   }
-  function isCourseUnlocked(index){
+  function levelCode(value){ return String(value||"").trim().slice(0,2).toUpperCase(); }
+  function getPlacementIndex(){
     let placed = ""; try { placed = localStorage.getItem("leaplingo-placement-level") || ""; } catch {}
-    const placedIndex = courses.findIndex(c=>c.level===placed);
+    return courses.findIndex(c=>levelCode(c.level)===levelCode(placed));
+  }
+  function isCourseUnlocked(index){
+    const placedIndex = getPlacementIndex();
     if(placedIndex>=0 && index<=placedIndex) return true;
     return index===0 || courses[index-1].lessons.every(lesson=>state.done.includes(lesson.id));
   }
@@ -55,6 +72,16 @@
     if(!isCourseUnlocked(courseIndex)) return false;
     if(lessonIndex===0) return true;
     return state.done.includes(courses[courseIndex].lessons[lessonIndex-1].id);
+  }
+  function getNextLesson(){
+    // Resume the last lesson the learner opened, unless it has already been completed.
+    const saved = lessons.find(lesson=>lesson.id===state.currentLessonId && !state.done.includes(lesson.id));
+    if(saved) return saved;
+    const placedIndex=getPlacementIndex();
+    const eligible=placedIndex>=0
+      ? lessons.filter(lesson=>courses.findIndex(course=>course.level===lesson.courseTitle)>=placedIndex)
+      : lessons;
+    return eligible.find(lesson=>!state.done.includes(lesson.id)) || null;
   }
   function renderPath(){
     const wrap=$("#lessonPath"); wrap.innerHTML="";
@@ -84,14 +111,13 @@
       }
       wrap.append(section);
     });
-    let placedLevel="";try{placedLevel=localStorage.getItem("leaplingo-placement-level")||"";}catch{}
-    const placedCourseIndex=courses.findIndex(c=>c.level===placedLevel);
-    const next=(placedCourseIndex>=0?lessons.filter(l=>courses.findIndex(c=>c.level===l.courseTitle)>=placedCourseIndex).find(l=>!state.done.includes(l.id)):null)||lessons.find(lesson=>!state.done.includes(lesson.id));
+    const next=getNextLesson();
     $("#continueBtn").innerHTML=next?`Start learning <span>→</span>`:"Review your words <span>→</span>";
     const continueAction=()=>next?startLesson(next):show("words");
     $("#continueBtn").onclick=continueAction;
     const homeContinue=$("#homeContinueBtn"); if(homeContinue) homeContinue.onclick=continueAction;
-    const current=courses.find((course,index)=>isCourseUnlocked(index)&&course.lessons.some(lesson=>!state.done.includes(lesson.id)))||courses[courses.length-1];
+    const placementIndex=getPlacementIndex();
+    const current=courses.find((course,index)=>index >= Math.max(0,placementIndex) && isCourseUnlocked(index) && course.lessons.some(lesson=>!state.done.includes(lesson.id)))||courses[courses.length-1];
     $("#currentLevel").textContent=current?.level||"A1 · Beginner";
     const nextLevel=$("#homeNextLevel"), nextTitle=$("#homeNextTitle"), nextLabel=$("#homeNextLabel"), nextDesc=$("#homeNextDescription");
     if(next){if(nextLevel)nextLevel.textContent=next.courseTitle||"A1";if(nextTitle)nextTitle.textContent=next.title;if(nextLabel)nextLabel.textContent=state.done.length?"READY FOR YOUR NEXT LESSON":"YOUR FIRST LESSON";if(nextDesc)nextDesc.textContent=next.explanation||"A little practice every day makes a big difference.";}
@@ -109,7 +135,7 @@
     if(voice)utterance.voice=voice;utterance.onerror=()=>toast("Audio could not play. Try another voice or browser.");window.speechSynthesis.speak(utterance);
   }
 
-  function startLesson(lesson){ activeLesson=lesson; stage="intro"; show("lesson"); renderLesson(); }
+  function startLesson(lesson){ activeLesson=lesson; state.currentLessonId=lesson.id; save(); stage="intro"; show("lesson"); renderLesson(); }
   function topProgress(step,total){ $("#lessonProgress").style.width=`${Math.round(step/total*100)}%`; $("#lessonStep").textContent=`${step}/${total}`; }
   function renderLesson(){
     const box=$("#lessonContent");
@@ -157,11 +183,15 @@
     if(!state.done.includes(id)){
       state.done.push(id); state.xp+=25; const today=dayKey();
       if(state.lastDay!==today){const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);const yesterdayKey=`${yesterday.getFullYear()}-${yesterday.getMonth()+1}-${yesterday.getDate()}`;state.streak=state.lastDay===yesterdayKey?state.streak+1:1;state.lastDay=today;}
-      (activeLesson.vocabulary||[]).forEach(word=>{if(!state.words.some(item=>item.word===word.word))state.words.push({word:word.word,arabic:word.arabic,example:word.example,level:activeLesson.courseTitle||"Lesson words"});}); save();
+      (activeLesson.vocabulary||[]).forEach(word=>{if(!state.words.some(item=>item.word===word.word))state.words.push({word:word.word,arabic:word.arabic,example:word.example,level:activeLesson.courseTitle||"Lesson words"});});
     }
+    // The next lesson follows the learner's placement level and the current course sequence.
+    state.currentLessonId="";
+    const nextLesson=getNextLesson();
+    state.currentLessonId=nextLesson?nextLesson.id:"";
+    save();
     const box=$("#lessonContent"); box.innerHTML=`<article class="lesson-card completion-card"><div class="completion-frog">🎉🐸</div><p class="eyebrow">LESSON COMPLETE</p><h1>Excellent work!</h1><p>You finished <strong>${activeLesson.title}</strong>.</p><p class="arabic" lang="ar">أحسنت! أنهيت الدرس بنجاح.</p><div class="example">You earned ⭐ 25 points<br>You answered ${correctCount} of ${quiz.length} questions correctly.</div><div class="action-row"><button class="primary" id="nextLessonBtn" type="button">Next lesson →</button><button class="secondary" id="backHome" type="button">Learning path</button></div></article>`;
     $("#lessonProgress").style.width="100%"; $("#lessonStep").textContent="Done";
-    const nextLesson=lessons.find(l=>!state.done.includes(l.id));
     $("#nextLessonBtn").disabled=!nextLesson;$("#nextLessonBtn").textContent=nextLesson?"Next lesson →":"All lessons completed!";
     $("#nextLessonBtn").onclick=()=>nextLesson?startLesson(nextLesson):show("home");
     $("#backHome").onclick=()=>{show("home");renderPath();}; updateStats();
@@ -180,7 +210,7 @@
   function saveAudioSettings(){try{localStorage.setItem("leaplingo-audio-settings",JSON.stringify({gender:voiceGender?.value||"female",speed:voiceSpeed?.value||"0.85"}));}catch{}}
   voiceGender?.addEventListener("change",saveAudioSettings);voiceSpeed?.addEventListener("change",saveAudioSettings);
   $("#testGlobalVoice")?.addEventListener("click",()=>{saveAudioSettings();speak("Hello! Welcome to LeapLingo. Let's learn English together.");});syncAudioSettings();
-  const resetButton=$("#resetProgress"); if(resetButton) resetButton.onclick=()=>{if(confirm("Are you sure you want to reset all your progress on this device?")){state={...empty,done:[],words:[]};save();renderPath();show("home");toast("Your progress has been reset.");}};
+  const resetButton=$("#resetProgress"); if(resetButton) resetButton.onclick=()=>{if(confirm("Are you sure you want to reset all your progress on this device?")){state={...empty,done:[],words:[],currentLessonId:""};save();renderPath();show("home");toast("Your progress has been reset.");}};
   if("speechSynthesis" in window) window.speechSynthesis.getVoices();
   updateStats(); renderPath();
 })();

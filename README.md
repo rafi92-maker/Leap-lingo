@@ -61,3 +61,15 @@ Note: voice availability depends on the browser and operating system. Placement 
 - Lesson completion offers a clear Next lesson action and a Learning path action. Speaking and Writing Studio tiles are removed for this build.
 
 Audio voice availability depends on the voices installed by the user's browser/operating system. This build was syntax-checked and statically inspected; it has not been tested on every browser/device.
+
+
+## Final repair notes
+
+- Placement levels are normalized (A1–C2) so the recommended level correctly unlocks and becomes the starting point, even though course display labels include descriptions.
+- Continue Learning resumes the last unfinished lesson and advances to the next unfinished lesson within the placement-based learning path.
+- Completed lesson progress is synchronized to the legacy progress key so older progress summaries do not drift from the main app.
+- Listening now presents two questions per passage: a passage-detail question and a word-recognition question. Each level contains 10 passages.
+- Smart Review stages now use distinct tasks: meaning recognition, English-word recall, sentence completion, and typed spelling.
+- The service-worker cache was versioned and now includes the Studio script; PWA registration and the web manifest are linked from the main page.
+
+Progress and placement are stored locally in the browser on the device. They do not automatically sync between devices. Browser voice availability varies by device and browser.

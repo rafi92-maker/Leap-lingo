@@ -1,4 +1,4 @@
-const CACHE_NAME = "leaplingo-v4";
+const CACHE_NAME = "leaplingo-v5";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -6,7 +6,8 @@ const APP_FILES = [
   "./lesson-data.js",
   "./library-data.js",
   "./script.js",
-  "./daily-growth.js",
+  "./studio.js",
+  "./pwa.js",
   "./learning-libraries.js",
   "./pwa.js",
   "./manifest.webmanifest",
