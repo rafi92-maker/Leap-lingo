@@ -114,3 +114,9 @@ This is an initial account/sync integration scaffold. It does not yet provide pa
 - No cloud project credentials are included in this ZIP. Cloud account creation and cross-device synchronization therefore remain inactive until setup is completed.
 - The AI tutor, AI writing correction, and reliable pronunciation scoring are not implemented as connected AI services in this build.
 - Validation performed for this build: JavaScript syntax checks with Node.js and ZIP integrity check. A real browser/device test and live Supabase authentication/sync test have not been performed.
+
+
+## Local-first navigation update (v10)
+- CEFR level chips are now keyboard-accessible buttons. Selecting a level scrolls to its course section; locked levels remain locked and show the unlock requirement.
+- Hero shortcuts now work: Interactive Lessons opens the learning path, Fun Quizzes opens Smart Review, Track Progress opens Profile, and Build Confidence opens Listening practice.
+- Cloud account creation and sync UI/scripts were removed; progress remains saved locally on this device. Cloud accounts and sync are deferred.

@@ -262,3 +262,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .nav-item.selected{background:#f2e8fb;color:#4b176f}
 }
 @media(prefers-reduced-motion:no-preference){.hero-frog{animation:frog-float 4.2s ease-in-out infinite}@keyframes frog-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}}
+
+/* Clickable level navigator and real hero shortcuts */
+.roadmap-level{cursor:pointer;font:inherit;min-width:0;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.roadmap-level:hover{transform:translateY(-3px);border-color:#d9a52a;box-shadow:0 9px 20px rgba(55,24,92,.13)}
+.roadmap-level:focus-visible,.hero-benefits button:focus-visible{outline:3px solid #f2c52e;outline-offset:3px}
+.roadmap-level.locked{cursor:pointer;opacity:.72}
+.course-section.level-highlight{outline:3px solid rgba(230,184,52,.75);outline-offset:5px;border-radius:18px;transition:outline-color .3s}
+.hero-benefits button{padding:8px 12px;border-radius:30px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font:inherit;font-size:.82rem;font-weight:800;color:#fff;cursor:pointer;transition:background .16s,transform .16s}
+.hero-benefits button:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+@media(max-width:650px){.hero-benefits button{font-size:.62rem;padding:5px 7px}}

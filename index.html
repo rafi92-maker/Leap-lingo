@@ -9,7 +9,6 @@
   <link rel="icon" href="images/leaplingo_mascot.png">
   <link rel="apple-touch-icon" href="images/leaplingo_mascot.png">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="account-sync.css">
   <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
@@ -37,8 +36,11 @@
           <p class="eyebrow">LEARN A LITTLE. LEAP A LOT.</p>
           <h1>Welcome to<br><span class="gold">LeapLingo!</span></h1>
           <p class="hero-sub">Learn English anytime, anywhere — from your first words to confident conversations.</p>
-          <div class="hero-benefits" aria-label="Learning benefits">
-            <span>📘 Interactive lessons</span><span>🎮 Fun quizzes</span><span>📈 Track progress</span><span>🏆 Build confidence</span>
+          <div class="hero-benefits" aria-label="Quick learning actions">
+            <button type="button" data-quick-action="lessons">📘 Interactive lessons</button>
+            <button type="button" data-quick-action="quizzes">🎮 Fun quizzes</button>
+            <button type="button" data-quick-action="progress">📈 Track progress</button>
+            <button type="button" data-quick-action="confidence">🏆 Build confidence</button>
           </div>
           <button class="primary hero-cta" id="continueBtn">▶ Start Learning <span>→</span></button>
         </div>
@@ -111,28 +113,7 @@
         <img src="images/leaplingo_mascot.png" alt="">
         <div><h2 id="profileName">English learner</h2><p>Every day is a new chance to learn.</p></div>
       </div>
-      <section class="account-card" aria-labelledby="accountTitle">
-        <p class="eyebrow">CLOUD ACCOUNT</p>
-        <h2 id="accountTitle">Save your journey everywhere</h2>
-        <p class="small-note">Create an account to sync your learning progress between devices.</p>
-        <div id="accountSignedOut">
-          <label for="accountEmail">Email address</label>
-          <input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com">
-          <label for="accountPassword">Password</label>
-          <input id="accountPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters">
-          <div class="account-actions">
-            <button class="primary" id="accountSignUp" type="button">Create account</button>
-            <button class="secondary" id="accountSignIn" type="button">Sign in</button>
-          </div>
-        </div>
-        <div id="accountSignedIn" hidden>
-          <p>Signed in as <strong id="accountUserEmail"></strong></p>
-          <p id="syncStatus" class="small-note" role="status">Your progress will sync when you are online.</p>
-          <button class="secondary" id="accountSignOut" type="button">Sign out</button>
-        </div>
-        <p id="accountMessage" class="small-note" role="status" aria-live="polite">Cloud sync setup is required before accounts can be used.</p>
-      </section>
-      <div class="progress-grid">
+<div class="progress-grid">
         <div><strong id="profileXp">0</strong><span>Points</span></div>
         <div><strong id="profileLessons">0</strong><span>Lessons done</span></div>
         <div><strong id="profileWords">0</strong><span>Words learned</span></div>
@@ -160,13 +141,10 @@
     <button class="nav-item" data-screen="settings"><span>⚙️</span>Settings</button>
   </nav>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
   <script src="lesson-data.js"></script>
   <script src="library-data.js"></script>
   <script src="script.js"></script>
   <script src="studio.js"></script>
   <script src="pwa.js"></script>
-  <script src="account-sync.js"></script>
 </body>
 </html>

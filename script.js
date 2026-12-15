@@ -118,7 +118,7 @@
     const placementIndex=getPlacementIndex();
     const current=courses.find((course,index)=>index >= Math.max(0,placementIndex) && isCourseUnlocked(index) && course.lessons.some(lesson=>!state.done.includes(lesson.id)))||courses[courses.length-1];
     $("#currentLevel").textContent=current?.level||"A1 · Beginner";
-    const roadmap=$("#homeLevelRoadmap"); if(roadmap){roadmap.innerHTML="";courses.forEach((course,index)=>{const open=isCourseUnlocked(index),active=course===current;const item=document.createElement("div");item.className=`roadmap-level ${active?"active":""} ${open?"":"locked"}`;item.innerHTML=`<strong>${course.level}</strong><small>${open?(active?"In progress":"Unlocked"):"🔒 Locked"}</small>`;roadmap.append(item);});}
+    const roadmap=$("#homeLevelRoadmap"); if(roadmap){roadmap.innerHTML="";courses.forEach((course,index)=>{const open=isCourseUnlocked(index),active=course===current;const item=document.createElement("button");item.type="button";item.className=`roadmap-level ${active?"active":""} ${open?"":"locked"}`;item.setAttribute("aria-label",`${course.level} ${open?(active?"in progress":"unlocked"):"locked"}. View level`);item.innerHTML=`<strong>${course.level}</strong><small>${open?(active?"In progress":"Unlocked"):"🔒 Locked"}</small>`;item.addEventListener("click",()=>{const target=document.querySelectorAll(".course-section")[index];if(target){target.scrollIntoView({behavior:"smooth",block:"start"});target.classList.add("level-highlight");window.setTimeout(()=>target.classList.remove("level-highlight"),1300);}if(!open)toast(`${course.level} is locked. Complete the previous level to unlock it.`);});roadmap.append(item);});}
     updateStats();
   }
   function audioPrefs(){try{return JSON.parse(localStorage.getItem("leaplingo-audio-settings")||'{"gender":"female","speed":"0.85"}')}catch{return {gender:"female",speed:"0.85"}}}
@@ -231,6 +231,13 @@
   $("#backPath").onclick=()=>{show("home");renderPath();};
   document.querySelectorAll(".nav-item").forEach(button=>button.addEventListener("click",()=>show(button.dataset.screen)));
   document.querySelectorAll("[data-open-screen]").forEach(button=>button.addEventListener("click",()=>show(button.dataset.openScreen)));
+  document.querySelectorAll("[data-quick-action]").forEach(button=>button.addEventListener("click",()=>{
+    const action=button.dataset.quickAction;
+    if(action==="lessons"){show("home");document.querySelector(".learning-overview")?.scrollIntoView({behavior:"smooth",block:"start"});}
+    if(action==="quizzes"){show("studio");document.querySelector('[data-tool="review"]')?.click();}
+    if(action==="progress"){show("profile");}
+    if(action==="confidence"){show("studio");document.querySelector('[data-tool="listening"]')?.click();}
+  }));
   const voiceGender=$("#globalVoiceGender"),voiceSpeed=$("#globalVoiceSpeed");
   function syncAudioSettings(){const p=audioPrefs();if(voiceGender)voiceGender.value=p.gender||"female";if(voiceSpeed)voiceSpeed.value=p.speed||"0.85";}
   function saveAudioSettings(){try{localStorage.setItem("leaplingo-audio-settings",JSON.stringify({gender:voiceGender?.value||"female",speed:voiceSpeed?.value||"0.85"}));}catch{}}
